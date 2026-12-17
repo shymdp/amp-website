@@ -44,7 +44,7 @@ input,select,textarea{font-family:var(--body);font-size:15px}
 .l-card{width:100%;max-width:440px}
 .l-card h2{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:44px;line-height:1;margin:18px 0 6px}
 .l-card .sub{color:var(--mut);margin-bottom:24px}
-.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+.roles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:20px}
 .roles button{border:2px solid var(--ink);background:#fff;border-radius:16px;padding:12px 6px;font-weight:700;font-size:14px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .roles button small{font-weight:500;color:var(--mut);font-size:11px}
 .roles button.on{background:var(--y);box-shadow:3px 3px 0 var(--ink)}
@@ -158,9 +158,9 @@ tr:last-child td{border-bottom:0}
 <section id="login">
   <div class="l-brand">
     <a class="logo" href="../" aria-label="AMP home"><span>Amp</span></a>
-    <div class="burst"><span>One portal.<br>Clients, talent<br>&amp; the AMP team</span></div>
+    <div class="burst"><span>One portal<br>for clients<br>&amp; talent</span></div>
     <h1>Your AMP<br><em>portal</em>.</h1>
-    <p>Clients follow their hiring and manage their team. Talent track their application, roles and training. The AMP team runs everything in between.</p>
+    <p>Clients follow their hiring and manage their team. Talent track their application, roles and training. AMP handles the matching in between.</p>
   </div>
   <div class="l-form">
     <form class="l-card" id="loginForm">
@@ -170,7 +170,6 @@ tr:last-child td{border-bottom:0}
       <div class="roles" role="tablist">
         <button type="button" data-role="client" class="on">Client<small>I'm hiring</small></button>
         <button type="button" data-role="talent">Talent<small>I want work</small></button>
-        <button type="button" data-role="admin">AMP team<small>Admin</small></button>
       </div>
       <div class="field"><label for="lEmail">Email</label><input id="lEmail" type="email" placeholder="you@company.com" autocomplete="username"></div>
       <div class="field"><label for="lPass">Password</label><input id="lPass" type="password" placeholder="••••••••" autocomplete="current-password"></div>
@@ -196,139 +195,6 @@ tr:last-child td{border-bottom:0}
       <input class="search" placeholder="Search people, roles, invoices…" aria-label="Search">
       <div class="right"><span class="demo">● Sample data</span><button class="btn ghost sm" id="logout">Log out</button></div>
     </header>
-
-    <!-- ===== ADMIN ===== -->
-    <section class="view" data-view="a-overview">
-      <div class="v-head"><div><h1>Good morning, Ayeesha</h1><p>Here's what needs you today.</p></div><a class="btn y" href="#a-pipeline">Open pipeline &rarr;</a></div>
-      <div class="kpis">
-        <div class="kpi y"><small>Open client roles</small><b>6</b><span>2 new this week</span></div>
-        <div class="kpi"><small>Candidates in pipeline</small><b>24</b><span>5 awaiting screening</span></div>
-        <div class="kpi"><small>Active placements</small><b>9</b><span>across 4 clients</span></div>
-        <div class="kpi"><small>Check-ins due</small><b>4</b><span>this week</span></div>
-      </div>
-      <div class="grid2">
-        <div>
-          <div class="card"><h3>New hiring requests <a href="#a-requests">View all</a></h3>
-            <table><tr><th>Client</th><th>Role</th><th class="hide-m">Hours</th><th>Status</th></tr>
-              <tr><td><div class="who"><span class="av">KC</span><div><b>Kite &amp; Co. Studio</b><small>UK</small></div></div></td><td>Video editor ×2</td><td class="hide-m">UK hours</td><td><span class="badge y">New</span></td></tr>
-              <tr><td><div class="who"><span class="av">BD</span><div><b>Brightleaf Dental</b><small>Australia</small></div></div></td><td>Customer support</td><td class="hide-m">AU hours</td><td><span class="badge b">Sourcing</span></td></tr>
-              <tr><td><div class="who"><span class="av">NR</span><div><b>Northwind Realty</b><small>United States</small></div></div></td><td>Executive assistant</td><td class="hide-m">US hours</td><td><span class="badge g">Shortlist sent</span></td></tr>
-            </table>
-          </div>
-          <div class="card"><h3>Pipeline snapshot <a href="#a-pipeline">Manage</a></h3>
-            <ul class="list">
-              <li><span>New applicants</span><span style="flex:1;margin:0 14px" class="bar"><i style="width:70%"></i></span><b>7</b></li>
-              <li><span>Assessment</span><span style="flex:1;margin:0 14px" class="bar"><i style="width:45%"></i></span><b>5</b></li>
-              <li><span>Interview</span><span style="flex:1;margin:0 14px" class="bar"><i style="width:35%"></i></span><b>4</b></li>
-              <li><span>Qualified (bench)</span><span style="flex:1;margin:0 14px" class="bar"><i style="width:55%"></i></span><b>6</b></li>
-              <li><span>Presented to clients</span><span style="flex:1;margin:0 14px" class="bar"><i style="width:20%"></i></span><b>2</b></li>
-            </ul>
-          </div>
-        </div>
-        <div>
-          <div class="card"><h3>Check-ins this week <a href="#a-placements">All</a></h3>
-            <ul class="list">
-              <li><div class="who"><span class="av">AR</span><div><b>Ana R. · Day 30</b><small>Northwind Realty</small></div></div><span class="badge g">On track</span></li>
-              <li><div class="who"><span class="av">PV</span><div><b>Paolo V. · Week 1</b><small>Brightleaf Dental</small></div></div><span class="badge y">Due Thu</span></li>
-              <li><div class="who"><span class="av">JC</span><div><b>Joy C. · Day 60</b><small>Kite &amp; Co.</small></div></div><span class="badge r">Concern</span></li>
-              <li><div class="who"><span class="av">CM</span><div><b>Carlo M. · Quarterly</b><small>Northwind Realty</small></div></div><span class="badge y">Due Fri</span></li>
-            </ul>
-          </div>
-          <div class="card"><h3>Money <a href="#a-billing">Billing</a></h3>
-            <ul class="list">
-              <li><span>Monthly recurring (sample)</span><b>$4,500</b></li>
-              <li><span>Outstanding invoices</span><b>$1,800</b></li>
-              <li><span>Overdue</span><span class="badge r">1 invoice</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="view" data-view="a-requests">
-      <div class="v-head"><div><h1>Hiring requests</h1><p>Every "Get matched" answer from the website lands here.</p></div></div>
-      <div class="card"><table>
-        <tr><th>Client</th><th>Role</th><th class="hide-m">Hires</th><th class="hide-m">Start</th><th class="hide-m">Package</th><th>Status</th></tr>
-        <tr><td><div class="who"><span class="av">KC</span><div><b>Kite &amp; Co. Studio</b><small>UK · booked call Fri</small></div></div></td><td>Video editor</td><td class="hide-m">2–3</td><td class="hide-m">Within a month</td><td class="hide-m">Managed Talent</td><td><select class="st"><option>New</option><option>Sourcing</option><option>Shortlist sent</option><option>Interviewing</option><option>Placed</option></select></td></tr>
-        <tr><td><div class="who"><span class="av">BD</span><div><b>Brightleaf Dental</b><small>Australia</small></div></div></td><td>Customer support</td><td class="hide-m">1</td><td class="hide-m">ASAP</td><td class="hide-m">Talent Placement</td><td><select class="st"><option>New</option><option selected>Sourcing</option><option>Shortlist sent</option><option>Interviewing</option><option>Placed</option></select></td></tr>
-        <tr><td><div class="who"><span class="av">NR</span><div><b>Northwind Realty</b><small>United States</small></div></div></td><td>Executive assistant</td><td class="hide-m">1</td><td class="hide-m">Within a month</td><td class="hide-m">Managed Talent</td><td><select class="st"><option>New</option><option>Sourcing</option><option selected>Shortlist sent</option><option>Interviewing</option><option>Placed</option></select></td></tr>
-        <tr><td><div class="who"><span class="av">HS</span><div><b>Harbor SaaS</b><small>Singapore</small></div></div></td><td>Software developer</td><td class="hide-m">4–10</td><td class="hide-m">1–3 months</td><td class="hide-m">Strategic Partner</td><td><select class="st"><option selected>New</option><option>Sourcing</option><option>Shortlist sent</option><option>Interviewing</option><option>Placed</option></select></td></tr>
-      </table></div>
-    </section>
-
-    <section class="view" data-view="a-pipeline">
-      <div class="v-head"><div><h1>Candidate pipeline</h1><p>Drag a card to move a candidate. AI can summarise; you decide.</p></div><span class="badge y">Tip: drag &amp; drop</span></div>
-      <div class="kanban" id="kanban">
-        <div class="col" data-col="New"><h4>New <span>3</span></h4>
-          <div class="kc" draggable="true"><b>Rina S.</b><small>Graphic designer · 3–5 yrs</small><div class="tags"><span class="chip">Figma</span><span class="chip">Canva</span></div></div>
-          <div class="kc" draggable="true"><b>Leo T.</b><small>Virtual assistant · 1–2 yrs</small><div class="tags"><span class="chip">US hours</span></div></div>
-          <div class="kc" draggable="true"><b>Mae G.</b><small>Customer support · 5+ yrs</small><div class="tags"><span class="chip">Zendesk</span></div></div>
-        </div>
-        <div class="col" data-col="Screening"><h4>Screening <span>1</span></h4>
-          <div class="kc" draggable="true"><b>Nico A.</b><small>Software developer · 3–5 yrs</small><div class="tags"><span class="chip">React</span><span class="chip">Node</span></div></div>
-        </div>
-        <div class="col" data-col="Assessment"><h4>Assessment <span>1</span></h4>
-          <div class="kc" draggable="true"><b>Bea L.</b><small>Video editor · 3–5 yrs</small><div class="tags"><span class="chip">Premiere</span><span class="badge y">Test sent</span></div></div>
-        </div>
-        <div class="col" data-col="Interview"><h4>Interview <span>1</span></h4>
-          <div class="kc" draggable="true"><b>Mark D.</b><small>Video editor · 5+ yrs</small><div class="tags"><span class="chip">After Effects</span></div></div>
-        </div>
-        <div class="col" data-col="Qualified"><h4>Qualified <span>1</span></h4>
-          <div class="kc" draggable="true"><b>Lia P.</b><small>Executive assistant · 5+ yrs</small><div class="tags"><span class="badge g">Score 92</span></div></div>
-        </div>
-        <div class="col" data-col="Presented"><h4>Presented <span>2</span></h4>
-          <div class="kc" draggable="true"><b>Grace O.</b><small>EA → Northwind Realty</small><div class="tags"><span class="badge b">Awaiting client</span></div></div>
-          <div class="kc" draggable="true"><b>Sam R.</b><small>EA → Northwind Realty</small><div class="tags"><span class="badge b">Awaiting client</span></div></div>
-        </div>
-        <div class="col" data-col="Placed"><h4>Placed <span>1</span></h4>
-          <div class="kc" draggable="true"><b>Ana R.</b><small>EA · Northwind Realty</small><div class="tags"><span class="badge g">Day 30</span></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="view" data-view="a-placements">
-      <div class="v-head"><div><h1>Placements &amp; check-ins</h1><p>Week 1 · Day 14 · 30 · 60 · 90 · then quarterly — with the client and the talent, separately.</p></div></div>
-      <div class="card"><table>
-        <tr><th>Talent</th><th>Client</th><th class="hide-m">Started</th><th>Next check-in</th><th>Health</th><th></th></tr>
-        <tr><td><div class="who"><span class="av">AR</span><div><b>Ana R.</b><small>Executive assistant</small></div></div></td><td>Northwind Realty</td><td class="hide-m">Nov 17</td><td>Day 30 · Wed</td><td><span class="badge g">On track</span></td><td><button class="btn sm ghost act" data-msg="Check-in scheduled with Ana R. and Northwind Realty">Schedule</button></td></tr>
-        <tr><td><div class="who"><span class="av">PV</span><div><b>Paolo V.</b><small>Customer support</small></div></div></td><td>Brightleaf Dental</td><td class="hide-m">Dec 11</td><td>Week 1 · Thu</td><td><span class="badge y">Onboarding</span></td><td><button class="btn sm ghost act" data-msg="Check-in scheduled with Paolo V. and Brightleaf Dental">Schedule</button></td></tr>
-        <tr><td><div class="who"><span class="av">JC</span><div><b>Joy C.</b><small>Graphic designer</small></div></div></td><td>Kite &amp; Co.</td><td class="hide-m">Oct 16</td><td>Day 60 · overdue</td><td><span class="badge r">Concern raised</span></td><td><button class="btn sm act" data-msg="Intervention case opened for Joy C.">Open case</button></td></tr>
-        <tr><td><div class="who"><span class="av">CM</span><div><b>Carlo M.</b><small>Marketing specialist</small></div></div></td><td>Northwind Realty</td><td class="hide-m">Aug 4</td><td>Quarterly · Fri</td><td><span class="badge g">On track</span></td><td><button class="btn sm ghost act" data-msg="Quarterly review scheduled with Northwind Realty">Schedule</button></td></tr>
-      </table></div>
-    </section>
-
-    <section class="view" data-view="a-academy">
-      <div class="v-head"><div><h1>Talent Academy</h1><p>Weekly sessions for placed talent. Peer speakers welcome.</p></div></div>
-      <div class="grid2">
-        <div class="card"><h3>Upcoming sessions</h3><ul class="list" id="sessList">
-          <li><div><b>AI tools for assistants</b><br><small>Tue · 8:00 PM PH · Host: AMP team</small></div><span class="badge g">14 registered</span></li>
-          <li><div><b>Client communication that builds trust</b><br><small>Thu · 8:00 PM PH · Peer host: Ana R.</small></div><span class="badge y">9 registered</span></li>
-          <li><div><b>Canva + Figma speed workflows</b><br><small>Next Tue · Peer host: Joy C.</small></div><span class="badge">Draft</span></li>
-        </ul></div>
-        <form class="card" id="sessForm"><h3>Add a session</h3>
-          <div class="field"><label>Topic</label><input name="topic" placeholder="e.g. Automation with Zapier" required></div>
-          <div class="field"><label>When</label><input name="when" placeholder="e.g. Tue · 8:00 PM PH" required></div>
-          <div class="field"><label>Host</label><input name="host" placeholder="AMP team or a talent volunteer"></div>
-          <button class="btn y" type="submit">Add session</button>
-        </form>
-      </div>
-    </section>
-
-    <section class="view" data-view="a-billing">
-      <div class="v-head"><div><h1>Billing</h1><p>Placement fees and monthly talent management fees — kept separate from talent pay.</p></div></div>
-      <div class="kpis">
-        <div class="kpi y"><small>Monthly recurring</small><b>$4,500</b><span>sample</span></div>
-        <div class="kpi"><small>Outstanding</small><b>$1,800</b><span>3 invoices</span></div>
-        <div class="kpi"><small>Overdue</small><b>$600</b><span>1 invoice</span></div>
-        <div class="kpi"><small>Paid this month</small><b>$3,200</b><span>sample</span></div>
-      </div>
-      <div class="card"><table>
-        <tr><th>Invoice</th><th>Client</th><th class="hide-m">Type</th><th>Amount</th><th>Status</th></tr>
-        <tr><td>AMP-0007</td><td>Northwind Realty</td><td class="hide-m">Monthly management</td><td>$600</td><td><span class="badge g">Paid</span></td></tr>
-        <tr><td>AMP-0008</td><td>Brightleaf Dental</td><td class="hide-m">Placement fee</td><td>$1,200</td><td><span class="badge y">Due Dec 24</span></td></tr>
-        <tr><td>AMP-0006</td><td>Kite &amp; Co. Studio</td><td class="hide-m">Monthly management</td><td>$600</td><td><span class="badge r">Overdue</span></td></tr>
-      </table></div>
-    </section>
 
     <!-- ===== CLIENT ===== -->
     <section class="view" data-view="c-overview">
@@ -477,8 +343,6 @@ tr:last-child td{border-bottom:0}
 <script>
 (function () {
   var NAV = {
-    admin: { title: 'AMP team', name: 'Ayeesha P.', av: 'AP', sub: 'Admin · Sample', home: 'a-overview',
-      items: [['a-overview','Overview'],['a-requests','Hiring requests'],['a-pipeline','Pipeline'],['a-placements','Placements'],['a-academy','Academy'],['a-billing','Billing']] },
     client: { title: 'Client portal', name: 'Northwind Realty', av: 'NR', sub: 'Client · Sample', home: 'c-overview',
       items: [['c-overview','Overview'],['c-shortlist','Shortlist'],['c-team','My team'],['c-request','Request a role'],['c-billing','Invoices']] },
     talent: { title: 'Talent portal', name: 'Rina S.', av: 'RS', sub: 'Applicant · Sample', home: 't-overview',
@@ -541,16 +405,6 @@ tr:last-child td{border-bottom:0}
   document.getElementById('reqForm').addEventListener('submit', function (e) { e.preventDefault(); toast('Request sent — AMP will confirm within your business day'); e.target.reset(); });
   document.getElementById('profForm').addEventListener('submit', function (e) { e.preventDefault(); toast('Profile saved'); });
   document.getElementById('tixForm').addEventListener('submit', function (e) { e.preventDefault(); toast('Ticket sent — AMP will reply by email'); e.target.reset(); });
-  document.getElementById('sessForm').addEventListener('submit', function (e) {
-    e.preventDefault(); var f = new FormData(e.target), li = document.createElement('li');
-    var d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small');
-    b.textContent = f.get('topic'); s.textContent = f.get('when') + (f.get('host') ? ' · Host: ' + f.get('host') : '');
-    d.appendChild(b); d.appendChild(document.createElement('br')); d.appendChild(s);
-    var bd = document.createElement('span'); bd.className = 'badge'; bd.textContent = 'Draft';
-    li.appendChild(d); li.appendChild(bd); document.getElementById('sessList').appendChild(li);
-    toast('Session added'); e.target.reset();
-  });
-
   // kanban drag & drop
   var dragged = null;
   function counts() { document.querySelectorAll('.col').forEach(function (c) { c.querySelector('h4 span').textContent = c.querySelectorAll('.kc').length; }); }
