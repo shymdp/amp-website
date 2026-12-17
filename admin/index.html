@@ -118,7 +118,7 @@
   }
   sb.auth.getSession().then(function (r) { if (r.data.session && location.hash.indexOf('type=recovery') === -1) boot(r.data.session.user); });
 
-  var NAV = [['overview', 'Overview'], ['bookings', 'Bookings'], ['requests', 'Hiring requests'], ['pipeline', 'Pipeline'], ['shortlists', 'Shortlists'], ['roles', 'Open roles'], ['placements', 'Placements'], ['academy', 'Academy'], ['tickets', 'Support'], ['invoices', 'Invoices']];
+  var NAV = [['overview', 'Overview'], ['bookings', 'Bookings'], ['requests', 'Hiring requests'], ['pipeline', 'Pipeline'], ['shortlists', 'Shortlists'], ['roles', 'Open roles'], ['placements', 'Placements'], ['time', 'Time tracker'], ['access', 'Portal access'], ['academy', 'Academy'], ['tickets', 'Support'], ['invoices', 'Invoices']];
   function buildNav() { var h = NAV.map(function (n) { return '<a href="#' + n[0] + '"><i></i>' + n[1] + '</a>'; }).join(''); $('nav').innerHTML = h; $('mobTabs').innerHTML = h; }
   function route() {
     if (!me) return;
@@ -136,6 +136,19 @@
   var RSTAT = ['New', 'Sourcing', 'Shortlist sent', 'Interviewing', 'Placed', 'Closed'];
   var STAGES = ['New', 'Screening', 'Assessment', 'Interview', 'Qualified', 'Presented', 'Placed', 'Not a fit'];
   var cache = {};
+
+
+  function invite(email, role, note) {
+    email = String(email || '').trim().toLowerCase();
+    if (!email) return Promise.resolve();
+    return q(sb.from('portal_access').upsert({ email: email, role: role, note: note || null }, { onConflict: 'email', ignoreDuplicates: true }));
+  }
+  var PORTAL = location.origin + '/app/';
+  function inviteMsg(email) {
+    return 'Hi! Your AMP portal is ready. Go to ' + PORTAL + ', click "Activate account" (or "Continue with Google") and use ' + email + '.';
+  }
+  function hrs(ms) { var m = Math.round(ms / 60000); return Math.floor(m / 60) + 'h ' + String(m % 60).padStart(2, '0') + 'm'; }
+  function sumSince(list, t) { return list.reduce(function (a, e) { var st = new Date(e.started_at).getTime(), en = e.ended_at ? new Date(e.ended_at).getTime() : Date.now(); return a + Math.max(0, en - Math.max(st, t)); }, 0); }
 
   var V = {
     overview: function () {
@@ -163,6 +176,39 @@
           '<div class="card"><h3>Upcoming check-ins <a href="#placements">All</a></h3>' + (upcoming.length ? '<ul class="list">' + upcoming.map(function (x) {
             return '<li><div class="who"><span class="av">' + A.initials(x.talent_name) + '</span><div><b>' + esc(x.talent_name) + (x.checkin_label ? ' · ' + esc(x.checkin_label) : '') + '</b><small>' + esc(x.role_title || '') + '</small></div></div><span>' + A.date(x.next_checkin) + '</span></li>';
           }).join('') + '</ul>' : A.empty('No check-ins scheduled.')) + '</div></div>';
+      });
+    },
+
+    access: function () {
+      return Promise.all([q(sb.from('portal_access').select('*').order('created_at', { ascending: false })), q(sb.from('profiles').select('email'))]).then(function (r) {
+        var list = r[0], active = r[1].map(function (p) { return (p.email || '').toLowerCase(); });
+        view.innerHTML = head('Portal access', 'The portal is invite-only. Only emails on this list can activate an account. Placements add their client and talent here automatically.') +
+          '<div class="grid2"><div class="card"><h3>Invited <span class="count">' + list.length + '</span></h3>' + (list.length ? '<ul class="list">' + list.map(function (x) {
+            var on = active.indexOf(x.email) > -1;
+            return '<li><div><b>' + esc(x.email) + '</b><br><small>' + esc(x.role === 'client' ? 'Client' : 'Talent') + (x.note ? ' · ' + esc(x.note) : '') + '</small></div><div class="row-actions">' + (on ? '<span class="badge g">Activated</span>' : '<span class="badge">Not activated yet</span><button class="btn sm ghost cp" data-e="' + esc(x.email) + '">Copy invite</button>') + '<button class="btn sm ghost rm" data-e="' + esc(x.email) + '">Remove</button></div></li>';
+          }).join('') + '</ul>' : A.empty('Nobody invited yet.')) + '</div>' +
+          '<form class="card" id="acForm"><h3>Invite someone</h3><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Type</label><select name="role"><option value="client">Client</option><option value="talent">Talent</option></select></div><div class="field"><label>Note (optional)</label><input name="note" placeholder="Company or role"></div><button class="btn y" type="submit">Give portal access</button>' +
+          '<p class="empty" style="margin-top:12px">After inviting, send them the portal link: ' + esc(PORTAL) + '. "Copy invite" copies a ready-to-send message.</p></form></div>';
+        $('acForm').onsubmit = function (e) { e.preventDefault(); var d = A.formData(e.target); invite(d.email, d.role, d.note).then(function () { A.toast('Invited — use "Copy invite" to send them the link'); V.access(); }).catch(A.err); };
+        view.querySelectorAll('.rm').forEach(function (b) { b.onclick = function () { q(sb.from('portal_access').delete().eq('email', b.dataset.e)).then(function () { A.toast('Removed. Existing accounts keep working until you remove them in Supabase.'); V.access(); }).catch(A.err); }; });
+        view.querySelectorAll('.cp').forEach(function (b) { b.onclick = function () { var t = inviteMsg(b.dataset.e); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { A.toast('Invite message copied'); }, function () { window.prompt('Copy this message:', t); }); }; });
+      });
+    },
+
+    time: function () {
+      var since = new Date(Date.now() - 31 * 864e5).toISOString();
+      return Promise.all([q(sb.from('placements').select('*').neq('health', 'Ended')), q(sb.from('time_entries').select('*').gte('started_at', since).order('started_at', { ascending: false }))]).then(function (r) {
+        var pl = r[0], en = r[1];
+        var today = new Date(); today.setHours(0, 0, 0, 0); var wk = new Date(today); wk.setDate(wk.getDate() - ((wk.getDay() + 6) % 7));
+        view.innerHTML = head('Time tracker', 'Hours logged by placed talent. Clients see their own talent\'s hours in their portal.') +
+          '<div class="card">' + (pl.length ? '<table><tr><th>Talent</th><th class="hide-m">Client</th><th>Status</th><th>Today</th><th>This week</th><th class="hide-m">30 days</th></tr>' + pl.map(function (p) {
+            var l = en.filter(function (e) { return e.placement_id === p.id; }), open = l.filter(function (e) { return !e.ended_at; })[0];
+            return '<tr><td><div class="who"><span class="av">' + A.initials(p.talent_name) + '</span><div><b>' + esc(p.talent_name) + '</b><small>' + esc(p.role_title || '') + '</small></div></div></td><td class="hide-m">' + esc(p.client_email || '') + '</td><td>' + (open ? '<span class="badge g">● Working</span>' : '<span class="badge">Offline</span>') + '</td><td>' + hrs(sumSince(l, today.getTime())) + '</td><td>' + hrs(sumSince(l, wk.getTime())) + '</td><td class="hide-m">' + hrs(sumSince(l, Date.now() - 30 * 864e5)) + '</td></tr>';
+          }).join('') + '</table>' : A.empty('No active placements.')) + '</div>' +
+          '<div class="card"><h3>Recent sessions</h3>' + (en.length ? '<table><tr><th>Talent</th><th>Date</th><th>Time</th><th class="hide-m">Note</th></tr>' + en.slice(0, 40).map(function (e) {
+            var p = pl.filter(function (x) { return x.id === e.placement_id; })[0] || {};
+            return '<tr><td>' + esc(p.talent_name || '—') + '</td><td>' + A.date(e.started_at) + '</td><td>' + new Date(e.started_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + ' – ' + (e.ended_at ? new Date(e.ended_at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) : '<b>now</b>') + '</td><td class="hide-m">' + esc(e.note || '') + '</td></tr>';
+          }).join('') + '</table>' : A.empty('No time logged yet.')) + '</div>';
       });
     },
 
@@ -395,14 +441,15 @@
       ['start_date', 'next_checkin', 'talent_email', 'client_email'].forEach(function (k) { if (d[k] === '') d[k] = null; });
       if (d.talent_email) d.talent_email = d.talent_email.toLowerCase(); if (d.client_email) d.client_email = d.client_email.toLowerCase();
       var op = p ? sb.from('placements').update(d).eq('id', p.id) : sb.from('placements').insert(d);
-      q(op).then(function () { A.toast('Saved'); $('drawer').classList.remove('on'); V.placements(); }).catch(A.err);
+      q(op).then(function () { return Promise.all([invite(d.client_email, 'client', 'Placement: ' + (d.talent_name || '')), invite(d.talent_email, 'talent', d.role_title || 'Placed talent')]); }).then(function () { A.toast('Saved — client and talent now have portal access'); $('drawer').classList.remove('on'); V.placements(); }).catch(A.err);
     };
   }
   function openRequest(id) {
     var r = (cache.requests || []).filter(function (x) { return x.id === id; })[0]; if (!r) return;
     drawer('<h2>' + esc(r.role_needed || 'Request') + '</h2>' + A.badge(r.status) +
       '<div class="kv"><b>Client</b><span>' + esc(name(r)) + '</span><b>Email</b><span><a href="mailto:' + esc(r.email) + '">' + esc(r.email) + '</a></span><b>Company</b><span>' + esc(r.company || '—') + '</span><b>Country</b><span>' + esc(r.country || '—') + '</span><b>Hires</b><span>' + esc(r.hires_needed || '—') + '</span><b>Hours</b><span>' + esc(r.work_hours || '—') + '</span><b>Start</b><span>' + esc(r.start_timing || '—') + '</span><b>Package</b><span>' + esc(r.package_interest || '—') + '</span><b>Details</b><span>' + esc(r.details || '—') + '</span><b>Received</b><span>' + A.date(r.created_at) + '</span></div>' +
-      '<div class="field"><label>Internal notes</label><textarea class="mini" id="rqNotes" rows="5">' + esc(r.admin_notes || '') + '</textarea></div><div class="row-actions"><button class="btn y sm" id="rqSave">Save notes</button><a class="btn sm ghost" href="#shortlists">Build shortlist &rarr;</a></div>');
+      '<div class="field"><label>Internal notes</label><textarea class="mini" id="rqNotes" rows="5">' + esc(r.admin_notes || '') + '</textarea></div><div class="row-actions"><button class="btn y sm" id="rqSave">Save notes</button><a class="btn sm ghost" href="#shortlists">Build shortlist &rarr;</a><button class="btn sm ghost" id="rqInvite">Give portal access</button></div>');
+    $('rqInvite').onclick = function () { invite(r.email, 'client', r.company || r.role_needed).then(function () { A.toast('Portal access given — send them ' + PORTAL); }).catch(A.err); };
     $('rqSave').onclick = function () { q(sb.from('client_requests').update({ admin_notes: $('rqNotes').value.trim() || null }).eq('id', id)).then(function () { A.toast('Notes saved'); r.admin_notes = $('rqNotes').value; }).catch(A.err); };
   }
   function openApp(id) {
@@ -410,7 +457,8 @@
     function link(u) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u) + '</a>' : '—'; }
     drawer('<h2>' + esc(name(a)) + '</h2>' + A.badge(a.stage) +
       '<div class="kv"><b>Email</b><span><a href="mailto:' + esc(a.email) + '">' + esc(a.email) + '</a></span><b>Role</b><span>' + esc(a.talent_role || '—') + '</span><b>Experience</b><span>' + esc(a.experience || '—') + '</span><b>Schedule</b><span>' + esc(a.schedule || '—') + '</span><b>Hours</b><span>' + esc(a.hours || '—') + '</span><b>Location</b><span>' + esc([a.city, a.country].filter(Boolean).join(', ') || '—') + '</span><b>CV</b><span>' + link(a.cv_link) + '</span><b>Portfolio</b><span>' + link(a.portfolio_link) + '</span><b>About</b><span>' + esc(a.about || '—') + '</span><b>Applied</b><span>' + A.date(a.created_at) + '</span></div>' +
-      '<div class="form2"><div class="field"><label>Stage</label><select id="apStage">' + A.opts(STAGES, a.stage) + '</select></div><div class="field"><label>Score (0-100)</label><input id="apScore" type="number" min="0" max="100" value="' + (a.score == null ? '' : a.score) + '"></div><div class="field full"><label>Internal notes</label><textarea class="mini" id="apNotes" rows="5">' + esc(a.admin_notes || '') + '</textarea></div></div><button class="btn y sm" id="apSave">Save</button>');
+      '<div class="form2"><div class="field"><label>Stage</label><select id="apStage">' + A.opts(STAGES, a.stage) + '</select></div><div class="field"><label>Score (0-100)</label><input id="apScore" type="number" min="0" max="100" value="' + (a.score == null ? '' : a.score) + '"></div><div class="field full"><label>Internal notes</label><textarea class="mini" id="apNotes" rows="5">' + esc(a.admin_notes || '') + '</textarea></div></div><div class="row-actions"><button class="btn y sm" id="apSave">Save</button><button class="btn sm ghost" id="apInvite">Give portal access</button></div>');
+    $('apInvite').onclick = function () { invite(a.email, 'talent', a.talent_role).then(function () { A.toast('Portal access given — send them ' + PORTAL); }).catch(A.err); };
     $('apSave').onclick = function () {
       var sc = $('apScore').value;
       q(sb.from('talent_applications').update({ stage: $('apStage').value, score: sc === '' ? null : Number(sc), admin_notes: $('apNotes').value.trim() || null }).eq('id', id)).then(function () { A.toast('Saved'); $('drawer').classList.remove('on'); V.pipeline(); }).catch(A.err);
