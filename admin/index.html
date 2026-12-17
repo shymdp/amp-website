@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../portal/portal.css" />
 <link rel="stylesheet" href="../portal/extra.css" />
+<link rel="stylesheet" href="../portal/admin.css" />
 </head>
 <body>
 
@@ -58,7 +59,7 @@
   </aside>
   <div class="main">
     <header class="top">
-      <b id="topTitle" style="font-size:15px"></b>
+      <div class="tt"><b id="topTitle"></b><small id="topDate"></small></div>
       <div class="right"><a class="btn ghost sm" href="../" target="_blank" rel="noopener">View site</a><button class="btn ghost sm" id="logout">Log out</button></div>
     </header>
     <section class="view on" id="view"></section>
@@ -118,17 +119,48 @@
   }
   sb.auth.getSession().then(function (r) { if (r.data.session && location.hash.indexOf('type=recovery') === -1) boot(r.data.session.user); });
 
-  var NAV = [['overview', 'Overview'], ['bookings', 'Bookings'], ['requests', 'Hiring requests'], ['pipeline', 'Pipeline'], ['shortlists', 'Shortlists'], ['roles', 'Open roles'], ['placements', 'Placements'], ['time', 'Time tracker'], ['access', 'Portal access'], ['academy', 'Academy'], ['tickets', 'Support'], ['invoices', 'Invoices']];
-  function buildNav() { var h = NAV.map(function (n) { return '<a href="#' + n[0] + '"><i></i>' + n[1] + '</a>'; }).join(''); $('nav').innerHTML = h; $('mobTabs').innerHTML = h; }
+  var GROUPS = [
+    ['Today', [['overview', 'Overview', 'home'], ['bookings', 'Bookings', 'cal'], ['time', 'Time tracker', 'clock']]],
+    ['Hiring', [['requests', 'Hiring requests', 'inbox'], ['pipeline', 'Pipeline', 'cols'], ['shortlists', 'Shortlists', 'star'], ['roles', 'Open roles', 'brief']]],
+    ['Clients & talent', [['placements', 'Placements', 'users'], ['access', 'Portal access', 'key'], ['academy', 'Academy', 'cap'], ['tickets', 'Support', 'chat'], ['invoices', 'Invoices', 'doc']]]
+  ];
+  var NAV = []; GROUPS.forEach(function (g) { NAV = NAV.concat(g[1]); });
+  var ICON = {
+    home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', cal: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+    inbox: 'M3 13l3-8h12l3 8v6H3zM3 13h5l1 3h6l1-3h5', cols: 'M4 4h4v16H4zM10 4h4v10h-4zM16 4h4v13h-4z', star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z',
+    brief: 'M3 8h18v12H3zM8 8V5h8v3', users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 20c0-3-2-5-5-5',
+    key: 'M8 15a5 5 0 1 1 3.5-1.5L21 4M17 8l3 3M14 11l2 2', cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5', chat: 'M4 5h16v11H9l-5 4z', doc: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7'
+  };
+  function ico(k) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON[k] + '"/></svg>'; }
+  function buildNav() {
+    $('nav').innerHTML = GROUPS.map(function (g) {
+      return '<div class="ngroup"><span class="nlabel">' + esc(g[0]) + '</span>' + g[1].map(function (n) { return '<a href="#' + n[0] + '">' + ico(n[2]) + '<span>' + n[1] + '</span><em class="nbadge" data-badge="' + n[0] + '"></em></a>'; }).join('') + '</div>';
+    }).join('');
+    $('mobTabs').innerHTML = NAV.map(function (n) { return '<a href="#' + n[0] + '">' + ico(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('');
+    badges();
+  }
+  function badges() {
+    Promise.all([
+      sb.from('client_requests').select('id', { count: 'exact', head: true }).eq('status', 'New'),
+      sb.from('talent_applications').select('id', { count: 'exact', head: true }).eq('stage', 'New'),
+      sb.from('tickets').select('id', { count: 'exact', head: true }).neq('status', 'Resolved'),
+      sb.from('bookings').select('id', { count: 'exact', head: true }).eq('status', 'Confirmed').gte('start_at', new Date().toISOString())
+    ]).then(function (r) {
+      var map = { requests: r[0].count, pipeline: r[1].count, tickets: r[2].count, bookings: r[3].count };
+      Object.keys(map).forEach(function (k) { var el = document.querySelector('[data-badge="' + k + '"]'); if (el) { el.textContent = map[k] || ''; el.classList.toggle('on', !!map[k]); } });
+    }).catch(function () {});
+  }
   function route() {
     if (!me) return;
     var id = location.hash.slice(1); if (!V[id]) id = 'overview';
     document.querySelectorAll('.nav a, .mob-tabs a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + id); });
     $('topTitle').textContent = NAV.filter(function (n) { return n[0] === id; })[0][1];
+    badges();
     $('drawer').classList.remove('on'); A.loading(view); window.scrollTo(0, 0);
     V[id]().catch(A.err);
   }
   window.addEventListener('hashchange', route);
+  $('topDate').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   function head(t, p, btn) { return '<div class="v-head"><div><h1>' + esc(t) + '</h1><p>' + esc(p) + '</p></div>' + (btn || '') + '</div>'; }
   function name(r) { return [r.firstname, r.lastname].filter(Boolean).join(' ') || r.email || '—'; }
   function drawer(html) { $('dBody').innerHTML = html; $('drawer').classList.add('on'); }
@@ -152,30 +184,57 @@
 
   var V = {
     overview: function () {
+      var nowIso = new Date().toISOString(), since = new Date(Date.now() - 864e5).toISOString();
       return Promise.all([
-        q(sb.from('client_requests').select('id,status,created_at,firstname,lastname,company,role_needed')),
+        q(sb.from('client_requests').select('id,status,created_at,firstname,lastname,company,role_needed,email').order('created_at', { ascending: false })),
         q(sb.from('talent_applications').select('id,stage')),
         q(sb.from('placements').select('id,health,talent_name,next_checkin,checkin_label,role_title')),
         q(sb.from('tickets').select('id,status')),
-        q(sb.from('invoices').select('amount,status'))
+        q(sb.from('invoices').select('amount,status')),
+        q(sb.from('bookings').select('*').eq('status', 'Confirmed').gte('start_at', nowIso).order('start_at', { ascending: true }).limit(5)),
+        q(sb.from('time_entries').select('placement_id,started_at,ended_at').gte('started_at', since))
       ]).then(function (r) {
-        var reqs = r[0], apps = r[1], pl = r[2], tix = r[3], inv = r[4];
+        var reqs = r[0], apps = r[1], pl = r[2], tix = r[3], inv = r[4], calls = r[5], te = r[6];
         var openReq = reqs.filter(function (x) { return ['Placed', 'Closed'].indexOf(x.status) < 0; }).length;
+        var newReq = reqs.filter(function (x) { return x.status === 'New'; }).length;
         var pipe = apps.filter(function (x) { return ['Placed', 'Not a fit'].indexOf(x.stage) < 0; }).length;
         var active = pl.filter(function (x) { return x.health !== 'Ended'; });
         var due = inv.filter(function (x) { return x.status === 'Due' || x.status === 'Overdue'; }).reduce(function (s, x) { return s + Number(x.amount || 0); }, 0);
-        var upcoming = active.filter(function (x) { return x.next_checkin; }).sort(function (a, b) { return a.next_checkin < b.next_checkin ? -1 : 1; }).slice(0, 6);
-        view.innerHTML = head('Hi, ' + ((me.full_name || 'there').split(' ')[0]), 'Here is what needs you today.') +
-          '<div class="kpis"><div class="kpi y"><small>Open client requests</small><b>' + openReq + '</b><span>' + reqs.filter(function (x) { return x.status === 'New'; }).length + ' new</span></div>' +
-          '<div class="kpi"><small>Candidates in pipeline</small><b>' + pipe + '</b><span>' + apps.filter(function (x) { return x.stage === 'New'; }).length + ' new applicants</span></div>' +
-          '<div class="kpi"><small>Active placements</small><b>' + active.length + '</b><span>' + active.filter(function (x) { return x.health === 'Concern'; }).length + ' with concerns</span></div>' +
-          '<div class="kpi"><small>Outstanding invoices</small><b>' + A.money(due) + '</b><span>' + tix.filter(function (x) { return x.status !== 'Resolved'; }).length + ' open support tickets</span></div></div>' +
-          '<div class="grid2"><div class="card"><h3>Latest hiring requests <a href="#requests">All</a></h3>' + (reqs.length ? '<table><tr><th>Client</th><th>Role</th><th>Status</th></tr>' + reqs.sort(function (a, b) { return a.created_at < b.created_at ? 1 : -1; }).slice(0, 6).map(function (x) {
-            return '<tr><td><div class="who"><span class="av">' + A.initials(name(x)) + '</span><div><b>' + esc(name(x)) + '</b><small>' + esc(x.company || '') + '</small></div></div></td><td>' + esc(x.role_needed || '') + '</td><td>' + A.badge(x.status) + '</td></tr>';
-          }).join('') + '</table>' : A.empty('No requests yet. They arrive from the website "Get matched" flow and the client portal.')) + '</div>' +
-          '<div class="card"><h3>Upcoming check-ins <a href="#placements">All</a></h3>' + (upcoming.length ? '<ul class="list">' + upcoming.map(function (x) {
-            return '<li><div class="who"><span class="av">' + A.initials(x.talent_name) + '</span><div><b>' + esc(x.talent_name) + (x.checkin_label ? ' · ' + esc(x.checkin_label) : '') + '</b><small>' + esc(x.role_title || '') + '</small></div></div><span>' + A.date(x.next_checkin) + '</span></li>';
-          }).join('') + '</ul>' : A.empty('No check-ins scheduled.')) + '</div></div>';
+        var openTix = tix.filter(function (x) { return x.status !== 'Resolved'; }).length;
+        var working = active.filter(function (p) { return te.some(function (e) { return e.placement_id === p.id && !e.ended_at; }); });
+        var upcoming = active.filter(function (x) { return x.next_checkin; }).sort(function (a, b) { return a.next_checkin < b.next_checkin ? -1 : 1; }).slice(0, 5);
+        var hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+        var first = (me.full_name || 'AMP').split(' ')[0];
+        function t(d) { return new Date(d).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+        function dshort(d) { var x = new Date(d), today = new Date(); var tm = new Date(); tm.setDate(today.getDate() + 1); return x.toDateString() === today.toDateString() ? 'Today' : x.toDateString() === tm.toDateString() ? 'Tomorrow' : x.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }); }
+        var todo = [];
+        if (newReq) todo.push(['#requests', newReq + ' new hiring request' + (newReq > 1 ? 's' : ''), 'Review and set a status']);
+        if (apps.filter(function (x) { return x.stage === 'New'; }).length) todo.push(['#pipeline', apps.filter(function (x) { return x.stage === 'New'; }).length + ' new applicant(s)', 'Screen them in the pipeline']);
+        if (openTix) todo.push(['#tickets', openTix + ' open support message' + (openTix > 1 ? 's' : ''), 'Reply from Support']);
+        if (active.filter(function (x) { return x.health === 'Concern'; }).length) todo.push(['#placements', active.filter(function (x) { return x.health === 'Concern'; }).length + ' placement(s) with a concern', 'Plan an intervention']);
+        view.innerHTML =
+          '<section class="hello"><div><small>' + esc(new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })) + '</small><h1>' + esc(greet) + ',<br><span>' + esc(first) + '</span>.</h1>' +
+          '<p>' + (calls[0] ? 'Next call: <b>' + esc(dshort(calls[0].start_at)) + ' · ' + esc(t(calls[0].start_at)) + '</b> with ' + esc(name(calls[0])) : 'No calls booked yet. Share your booking link: ' + esc(location.origin) + '/#book') + '</p></div>' +
+          '<div class="hello-acts"><a class="btn y" href="#placements">+ Add placement</a><a class="btn hollow" href="#access">Invite to portal</a></div></section>' +
+          '<div class="kpis"><a class="kpi y" href="#requests"><small>Open requests</small><b>' + openReq + '</b><span>' + newReq + ' new</span></a>' +
+          '<a class="kpi" href="#pipeline"><small>In pipeline</small><b>' + pipe + '</b><span>candidates</span></a>' +
+          '<a class="kpi" href="#time"><small>Working now</small><b>' + working.length + '<i>/' + active.length + '</i></b><span>placed talent</span></a>' +
+          '<a class="kpi" href="#invoices"><small>To collect</small><b>' + A.money(due) + '</b><span>outstanding invoices</span></a></div>' +
+          '<div class="grid2">' +
+          '<div class="card"><h3>Upcoming calls <a href="#bookings">All</a></h3>' + (calls.length ? '<ul class="list">' + calls.map(function (c) {
+            return '<li><div class="when"><b>' + esc(t(c.start_at)) + '</b><small>' + esc(dshort(c.start_at)) + '</small></div><div class="grow"><b>' + esc(name(c)) + '</b><br><small>' + esc([c.company, c.email].filter(Boolean).join(' · ')) + '</small></div><a class="btn sm ghost" href="mailto:' + esc(c.email) + '">Email</a></li>';
+          }).join('') + '</ul>' : A.empty('No upcoming calls.')) + '</div>' +
+          '<div class="card"><h3>Needs you <span class="count">' + todo.length + '</span></h3>' + (todo.length ? '<ul class="list">' + todo.map(function (x) {
+            return '<li><a class="todo" href="' + x[0] + '"><b>' + esc(x[1]) + '</b><small>' + esc(x[2]) + '</small></a><span class="arrow">&rarr;</span></li>';
+          }).join('') + '</ul>' : '<p class="allclear">All caught up ✓</p>') + '</div>' +
+          '<div class="card"><h3>Latest hiring requests <a href="#requests">All</a></h3>' + (reqs.length ? '<ul class="list">' + reqs.slice(0, 5).map(function (x) {
+            return '<li><div class="who"><span class="av">' + A.initials(name(x)) + '</span><div><b>' + esc(name(x)) + '</b><small>' + esc([x.role_needed, x.company].filter(Boolean).join(' · ')) + '</small></div></div>' + A.badge(x.status) + '</li>';
+          }).join('') + '</ul>' : A.empty('No requests yet. They arrive from the website booking flow and the client portal.')) + '</div>' +
+          '<div class="card"><h3>Check-ins &amp; who\'s working <a href="#placements">All</a></h3>' + (active.length ? '<ul class="list">' + active.slice(0, 6).map(function (x) {
+            var on = working.indexOf(x) > -1;
+            return '<li><div class="who"><span class="av">' + A.initials(x.talent_name) + '</span><div><b>' + esc(x.talent_name) + '</b><small>' + esc(x.role_title || '') + (x.next_checkin ? ' · ' + esc(x.checkin_label || 'Check-in') + ' ' + esc(A.date(x.next_checkin)) : '') + '</small></div></div>' + (on ? '<span class="badge g">● Working</span>' : '<span class="badge">Offline</span>') + '</li>';
+          }).join('') + '</ul>' : A.empty('No active placements yet.')) + '</div>' +
+          '</div>';
       });
     },
 
