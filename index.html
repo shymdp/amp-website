@@ -23,7 +23,7 @@
     <a href="#process">How it works</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a href="#book" class="btn btn-ink small">Book a call</a>
+  <span style="display:flex;gap:10px;align-items:center"><a href="app/" class="btn small" style="background:rgba(17,17,17,.78);color:var(--cream);border-color:rgba(251,246,233,.35);backdrop-filter:blur(8px)">Log in</a><a href="#book" class="btn btn-ink small">Book a call</a></span>
 </header>
 
 <main id="top">
@@ -213,6 +213,34 @@
     <li><b>Every concern</b> goes through an intervention process.</li>
     <li><b>Eligible placements</b> get replacement coverage under contract terms.</li>
   </ol>
+</section>
+
+<!-- PROOF -->
+<section class="proof light" id="proof">
+  <style>
+    .proof .brands{display:flex;flex-wrap:wrap;align-items:center;gap:14px 40px;margin:18px 0 70px;padding:26px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+    .proof .brands span{font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,3vw,44px);line-height:1}
+    .proof .brands span:nth-child(even){-webkit-text-stroke:1.5px var(--ink);color:transparent}
+    .proof .brands i{font-style:normal;font-size:22px}
+    .quotes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+    .quote{position:relative;background:var(--y);border:2px solid var(--ink);border-radius:30px;padding:40px 36px 30px;box-shadow:6px 6px 0 var(--ink)}
+    .quote:nth-child(2){background:var(--ink);color:var(--cream);transform:rotate(1.2deg)}
+    .quote:nth-child(1){transform:rotate(-1.2deg)}
+    .quote::before{content:"\201C";position:absolute;top:-34px;left:26px;font-family:var(--display);font-size:120px;line-height:1;color:var(--ink);-webkit-text-stroke:2px var(--ink)}
+    .quote:nth-child(2)::before{color:var(--y)}
+    .quote p{font-size:clamp(22px,2.2vw,32px);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+    .quote small{display:flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;opacity:.8}
+    .quote small b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--ink);border:2px solid var(--ink);font-family:var(--script);font-weight:400;font-size:15px}
+    @media (max-width:800px){.quotes{grid-template-columns:1fr}.quote,.quote:nth-child(1),.quote:nth-child(2){transform:none}}
+  </style>
+  <p class="eyebrow">Brands AMP studio co. has worked with</p>
+  <div class="brands"><span>Amena Homes</span><i>✦</i><span>Roberton Real Estate</span><i>✦</i><span>Homily</span></div>
+  <p class="eyebrow">In our clients' words</p>
+  <h2 class="big ink" data-words>Kind words we <span class="hl">keep</span>.</h2>
+  <div class="quotes">
+    <figure class="quote" data-swing><p>So incredible, I am truly blown away by your work and work ethic. Thank you so much!</p><small><b>A</b>AMP client · message shared on @amp.studioco</small></figure>
+    <figure class="quote" data-swing><p>Thank you, you're doing great work.</p><small><b>A</b>AMP client · message shared on @amp.studioco</small></figure>
+  </div>
 </section>
 
 <!-- COMPARE -->
@@ -501,7 +529,7 @@
 <div class="overlay" id="overlay">
   <button class="close" id="closeBtn" aria-label="Close menu">×</button>
   <nav>
-    <a href="#about">About</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#academy">Academy</a><a href="#process">How it works</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#book">Book a call</a><a href="#contact">Contact</a><a href="talent/">Careers</a>
+    <a href="#about">About</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#academy">Academy</a><a href="#process">How it works</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#book">Book a call</a><a href="#contact">Contact</a><a href="talent/">Careers</a><a href="app/">Log in</a>
   </nav>
 </div>
 
