@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AMP Talent — Work with global clients. Grow every week.</title>
+<meta name="description" content="Join the AMP talent network: get matched with global clients, a proper onboarding, real support and free weekly training through the AMP Talent Academy." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+<link rel="stylesheet" href="../motion.css" />
+<style>
+  .topbar .logo{background:var(--ink);color:var(--y)}
+  .topbar .btn-ink{background:var(--ink)!important;color:var(--y)!important}
+  .t-hero{min-height:100vh;padding:130px 4vw 170px;overflow:hidden;background:var(--y);color:var(--ink)}
+  .t-hero .mega{color:var(--ink)}
+  .t-hero .swash{color:var(--cream);-webkit-text-stroke:2px var(--ink)}
+  .t-hero .swap .alt{color:var(--cream);-webkit-text-stroke:1.5px var(--ink)}
+  .t-hero .hero-foot p{opacity:1}
+  .t-hero .btn-ghost{border-color:var(--ink);color:var(--ink)}
+  .t-hero .wave{fill:var(--ink)}
+  .t-badge{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:var(--y);border-radius:99px;padding:8px 16px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:24px}
+  .t-badge i{width:8px;height:8px;border-radius:50%;background:var(--y)}
+  .t-hero .marquee-lite{margin-top:40px}
+  .perks{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:60px}
+  .perk{border-radius:26px;padding:32px;background:var(--ink2);border:1px solid rgba(255,255,255,.08);min-height:230px;display:flex;flex-direction:column}
+  .perk:nth-child(2),.perk:nth-child(6){background:var(--y);color:var(--ink)}
+  .perk .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--cream);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);margin-bottom:auto}
+  .perk .ic svg{width:26px;height:26px}
+  .perk h4{font-size:22px;margin:26px 0 8px}
+  .perk p{opacity:.8;line-height:1.5}
+  .journey{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:60px;counter-reset:j}
+  .journey li{list-style:none;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:22px 18px;box-shadow:5px 5px 0 var(--ink);counter-increment:j}
+  .journey li::before{content:counter(j,decimal-leading-zero);display:block;font-family:var(--display);font-size:40px;color:var(--y);-webkit-text-stroke:1.5px var(--ink)}
+  .journey h4{font-size:18px;margin:8px 0}
+  .journey p{font-size:14px;line-height:1.5;color:#333}
+  .look{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .apply{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+  .t-employer{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding:50px 5vw;background:var(--ink2);color:var(--cream)}
+  .t-employer p{font-family:var(--display);text-transform:uppercase;font-size:clamp(24px,2.6vw,38px);line-height:1}
+  @media (max-width:1000px){.perks{grid-template-columns:1fr 1fr}.journey{grid-template-columns:1fr 1fr}.look,.apply{grid-template-columns:1fr}}
+  @media (max-width:600px){.perks,.journey{grid-template-columns:1fr}.t-hero{min-height:0}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#top" class="logo" aria-label="AMP Talent home"><span>Amp</span></a>
+  <nav class="toplinks">
+    <a href="#why">Why AMP</a>
+    <a href="#roles">Roles</a>
+    <a href="#academy">Academy</a>
+    <a href="#journey">How it works</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a href="#apply" class="btn btn-ink small">Apply now</a>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="t-hero hero">
+  <span class="t-badge"><i></i>AMP Talent · Now building our talent network</span>
+  <h1 class="mega">
+    <span class="line">Work with</span>
+    <span class="line indent">gl<span class="swap"><span class="base">o</span><span class="alt">o</span></span>bal <em class="swash">clients</em>.</span>
+    <span class="line">Grow every</span>
+    <span class="line right">week.</span>
+    <span class="sticker s-burst" style="top:4%;right:2%"><span>Free weekly<br><b>Talent<br>Academy</b></span></span>
+    <span class="sticker s-blue rot-r" style="top:58%;right:4%">Real support<br>after you're placed</span>
+    <span class="sticker s-red" style="top:80%;left:31%"><span>Remote<br>roles</span></span>
+  </h1>
+  <div class="hero-foot">
+    <p>AMP matches Filipino and global professionals with international companies — then stays in your corner with onboarding, check-ins and free training every week.</p>
+    <div class="hero-ctas">
+      <a href="#apply" class="btn btn-ink">Apply to AMP Talent</a>
+      <a href="#journey" class="btn btn-ghost">See how it works</a>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C360,140 1080,-20 1440,60 L1440,120 L0,120 Z"/></svg>
+</section>
+
+<!-- WHY -->
+<section class="dark" id="why">
+  <p class="eyebrow">Why join AMP</p>
+  <h2 class="big" data-words>Not just a job post. <span class="y">A team</span> behind you.</h2>
+  <div class="perks">
+    <div class="perk" data-swing><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span><h4>Global clients</h4><p>Remote roles with companies in the US, UK, Australia, Canada, Singapore, the UAE and more.</p></div>
+    <div class="perk" data-swing><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3.3-6-3.3z"/></svg></span><h4>Free weekly training</h4><p>The AMP Talent Academy: weekly sessions on AI tools, automation, communication and your craft.</p></div>
+    <div class="perk" data-swing><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span><h4>A proper onboarding</h4><p>Clear responsibilities, tools and KPIs from week one — not "figure it out".</p></div>
+    <div class="perk" data-swing><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></span><h4>Someone in your corner</h4><p>Regular check-ins and a support channel when workload, tools or communication get hard.</p></div>
+    <div class="perk" data-swing><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h4>Grow your profile</h4><p>Track the training you've completed, earn certificates and build skills clients ask for.</p></div>
+    <div class="perk" data-swing><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M15 14.6c2.8-.3 5.3 1.4 6.3 5.4"/></svg></span><h4>Learn from peers</h4><p>Share your workflows, demo new tools and teach sessions to the rest of the network.</p></div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="split light" id="roles">
+  <div class="roles">
+    <span>Virtual assistants</span><span>Executive assistants</span><span>Marketing specialists</span><span>Graphic designers</span><span>Video editors</span><span>Software developers</span><span>Customer support</span><span>Data &amp; operations</span>
+  </div>
+  <div>
+    <p class="eyebrow">Roles we place</p>
+    <h2 class="big ink" data-words>Remote roles for <span class="hl">skilled</span> professionals.</h2>
+    <p class="lead ink">Don't see your exact role? Apply anyway — we build our talent pool by skill, so we can match you when the right client comes in.</p>
+    <a href="#apply" class="btn btn-ink">Apply now</a>
+  </div>
+</section>
+
+<!-- ACADEMY -->
+<section class="academy" id="academy">
+  <span class="sticker s-yellow rot-r" style="top:8%;right:6%">100% free for<br>placed AMP talent</span>
+  <p class="eyebrow">AMP Talent Academy</p>
+  <h2 class="mega-2">Learn every<br><span class="y">week</span>. Teach<br>each other.</h2>
+  <div class="academy-grid">
+    <div class="a-card"><h4>Weekly sessions</h4><p>Scheduled training on the skills global clients ask for.</p></div>
+    <div class="a-card"><h4>Peer-led sharing</h4><p>Volunteer to demo your workflows, tools and fixes.</p></div>
+    <div class="a-card"><h4>AI &amp; software workshops</h4><p>Automation, AI tools, project management and more.</p></div>
+    <div class="a-card"><h4>Certificates</h4><p>Track what you've learned and grow your profile.</p></div>
+  </div>
+  <div class="topics">
+    <span>AI tools</span><span>Automation</span><span>Communication</span><span>Time management</span><span>Digital marketing</span><span>Graphic design</span><span>Video editing</span><span>Data analysis</span><span>Customer support</span>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="process light" id="journey">
+  <p class="eyebrow">How it works</p>
+  <h2 class="mega-2 ink" data-words>From application<br>to <span class="outline-ink">placed</span>.</h2>
+  <ol class="journey">
+    <li data-swing><h4>Apply</h4><p>Tell us your role, experience and availability. Share a CV or portfolio link.</p></li>
+    <li data-swing><h4>Screening</h4><p>We review your experience and reach out if there's a fit.</p></li>
+    <li data-swing><h4>Assessment</h4><p>A practical, role-specific skills test or work sample.</p></li>
+    <li data-swing><h4>Interview</h4><p>A structured conversation about your work, communication and goals.</p></li>
+    <li data-swing><h4>Get matched</h4><p>When a client role fits you, we present you and coordinate interviews.</p></li>
+    <li data-swing><h4>Onboard &amp; grow</h4><p>Start with a clear onboarding, regular check-ins and weekly Academy sessions.</p></li>
+  </ol>
+</section>
+
+<!-- WHAT WE LOOK FOR -->
+<section class="look dark">
+  <div>
+    <p class="eyebrow">What we look for</p>
+    <h2 class="big" data-words>Skill gets you in. <span class="y">Reliability</span> keeps you growing.</h2>
+  </div>
+  <ul class="ticks" style="color:var(--cream);font-size:19px">
+    <li style="border-color:rgba(251,246,233,.2)">Relevant experience and a portfolio or work samples</li>
+    <li style="border-color:rgba(251,246,233,.2)">Clear written and spoken English</li>
+    <li style="border-color:rgba(251,246,233,.2)">Reliability, ownership and attention to detail</li>
+    <li style="border-color:rgba(251,246,233,.2)">A stable internet connection and your own work setup</li>
+    <li style="border-color:rgba(251,246,233,.2)">Curiosity — you want to keep learning</li>
+  </ul>
+</section>
+
+<!-- FAQ -->
+<section class="faq light" id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2 class="mega-2 ink">Good <span class="outline-ink">questions</span>.</h2>
+  <div class="faq-list">
+    <details><summary>What happens after I apply?</summary><p>We review every application. If your experience fits a role we're hiring for or building our pool for, we'll contact you by email about next steps, usually a skills assessment and an interview.</p></details>
+    <details><summary>Are the roles remote?</summary><p>Yes. AMP places professionals in remote roles with international companies.</p></details>
+    <details><summary>Full-time or part-time?</summary><p>Both, depending on the client. Tell us your preferred schedule when you apply.</p></details>
+    <details><summary>What is the AMP Talent Academy?</summary><p>Free weekly training sessions for placed AMP talent — on AI tools, automation, communication and role-specific skills — plus peer-led sessions where talents teach each other.</p></details>
+    <details><summary>I don't see my role listed. Can I still apply?</summary><p>Yes. Choose "Something else" and describe your role. We match by skills as new client roles come in.</p></details>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply dark" id="apply">
+  <style>
+    .match{background:var(--cream);color:var(--ink);border-radius:28px;border:3px solid var(--y);padding:34px;min-height:520px;position:relative;overflow:hidden}
+    .m-top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+    .m-ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--ink) 0%,rgba(17,17,17,.12) 0);display:grid;place-items:center;flex:none}
+    .m-ring span{width:36px;height:36px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:11px;font-weight:700}
+    .m-top b{display:block;font-size:15px}.m-top small{opacity:.6;font-size:13px}
+    .m-step{display:none;animation:fadeup .45s ease}.m-step.on{display:block}
+    .m-step h3{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(30px,3vw,46px);line-height:1;margin-bottom:8px}
+    .m-step .hint{opacity:.65;margin-bottom:22px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px}.chips label{cursor:pointer}
+    .chips input{position:absolute;opacity:0;pointer-events:none}
+    .chips span{display:inline-block;padding:13px 20px;border:2px solid var(--ink);border-radius:99px;font-weight:700;background:#fff;transition:all .2s}
+    .chips span:hover{transform:translateY(-2px) rotate(-1deg)}
+    .chips input:checked+span{background:var(--y);box-shadow:3px 3px 0 var(--ink)}
+    .chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+    .m-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .m-fields input,.m-fields textarea{font-family:var(--body);font-size:16px;padding:16px 18px;border-radius:16px;border:2px solid var(--ink);background:#fff;color:var(--ink);outline:none;width:100%}
+    .m-fields input:focus,.m-fields textarea:focus{box-shadow:4px 4px 0 var(--ink)}
+    .m-fields .full{grid-column:1/-1}
+    .m-nav{display:flex;justify-content:space-between;align-items:center;margin-top:30px;gap:12px}
+    .m-nav .btn{white-space:nowrap}
+    .m-back{background:none;border:0;font-family:var(--body);font-weight:700;font-size:15px;cursor:pointer;color:var(--ink);opacity:.6}
+    .m-back[hidden]{display:inline-block;visibility:hidden}
+    .m-err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:12px}
+    .m-done{text-align:center;padding:40px 10px}
+    .m-done h3{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(34px,3.4vw,54px);line-height:1;margin:18px 0 10px}
+    .m-done .big-check{width:90px;height:90px;border-radius:50%;background:var(--y);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center;margin:0 auto}
+    .m-done .big-check svg{width:44px;height:44px}
+    @media (max-width:600px){.match{padding:24px}.m-fields{grid-template-columns:1fr}.m-nav .btn{padding:14px 20px;font-size:15px}}
+  </style>
+  <div>
+    <p class="eyebrow">Apply to AMP Talent</p>
+    <h2 class="mega-2">Your next<br><span class="y">client</span><br>starts here.</h2>
+    <p class="lead">Six quick steps. We read every application and contact you by email if there's a fit.</p>
+  </div>
+
+  <div class="match" data-lenis-prevent>
+    <div class="m-top"><div class="m-ring" id="aRing"><span id="aPct">0%</span></div><div><b>Your AMP Talent application</b><small>Takes about two minutes</small></div></div>
+    <form id="applyForm" name="amp-talent-application" novalidate>
+      <div class="m-step on" data-step="1">
+        <h3>What do you do?</h3><p class="hint">Pick your main role.</p>
+        <div class="chips">
+          <label><input type="radio" name="talent_role" value="Virtual assistant"><span>Virtual assistant</span></label>
+          <label><input type="radio" name="talent_role" value="Executive assistant"><span>Executive assistant</span></label>
+          <label><input type="radio" name="talent_role" value="Marketing specialist"><span>Marketing specialist</span></label>
+          <label><input type="radio" name="talent_role" value="Graphic designer"><span>Graphic designer</span></label>
+          <label><input type="radio" name="talent_role" value="Video editor"><span>Video editor</span></label>
+          <label><input type="radio" name="talent_role" value="Software developer"><span>Software developer</span></label>
+          <label><input type="radio" name="talent_role" value="Customer support"><span>Customer support</span></label>
+          <label><input type="radio" name="talent_role" value="Data & operations"><span>Data &amp; operations</span></label>
+          <label><input type="radio" name="talent_role" value="Something else"><span>Something else</span></label>
+        </div>
+      </div>
+      <div class="m-step" data-step="2">
+        <h3>How much experience?</h3><p class="hint">In this kind of role.</p>
+        <div class="chips">
+          <label><input type="radio" name="experience" value="Less than 1 year"><span>Less than 1 year</span></label>
+          <label><input type="radio" name="experience" value="1-2 years"><span>1–2 years</span></label>
+          <label><input type="radio" name="experience" value="3-5 years"><span>3–5 years</span></label>
+          <label><input type="radio" name="experience" value="5+ years"><span>5+ years</span></label>
+        </div>
+      </div>
+      <div class="m-step" data-step="3">
+        <h3>What schedule do you want?</h3><p class="hint">You can change this later.</p>
+        <div class="chips">
+          <label><input type="radio" name="schedule" value="Full-time"><span>Full-time</span></label>
+          <label><input type="radio" name="schedule" value="Part-time"><span>Part-time</span></label>
+          <label><input type="radio" name="schedule" value="Either"><span>Either</span></label>
+        </div>
+      </div>
+      <div class="m-step" data-step="4">
+        <h3>Which hours can you work?</h3><p class="hint">Pick what you can do consistently.</p>
+        <div class="chips">
+          <label><input type="radio" name="hours" value="US hours (night shift PH)"><span>US hours (night shift)</span></label>
+          <label><input type="radio" name="hours" value="UK / Europe hours"><span>UK / Europe hours</span></label>
+          <label><input type="radio" name="hours" value="Australia / Asia hours"><span>Australia / Asia hours</span></label>
+          <label><input type="radio" name="hours" value="Flexible"><span>Flexible</span></label>
+        </div>
+      </div>
+      <div class="m-step" data-step="5">
+        <h3>Show us your work</h3><p class="hint">Links to your CV (Google Drive, LinkedIn) and portfolio. Make sure they're viewable.</p>
+        <div class="m-fields">
+          <input name="cv_link" type="url" class="full" placeholder="CV / resume link" required>
+          <input name="portfolio_link" type="url" class="full" placeholder="Portfolio or work samples link (optional)">
+          <textarea name="about" class="full" rows="3" placeholder="In one or two lines: what are you great at?"></textarea>
+        </div>
+      </div>
+      <div class="m-step" data-step="6">
+        <h3>How do we reach you?</h3><p class="hint">We'll email you about next steps.</p>
+        <div class="m-fields">
+          <input name="firstname" placeholder="First name" autocomplete="given-name" required>
+          <input name="lastname" placeholder="Last name" autocomplete="family-name" required>
+          <input name="email" type="email" class="full" placeholder="Email" autocomplete="email" required>
+          <input name="country" placeholder="Country" autocomplete="country-name">
+          <input name="city" placeholder="City">
+        </div>
+      </div>
+      <p class="m-err" id="aErr" role="alert"></p>
+      <div class="m-nav">
+        <button type="button" class="m-back" id="aBack" hidden>&larr; Back</button>
+        <button type="submit" class="btn btn-ink" id="aNext">Continue &rarr;</button>
+      </div>
+    </form>
+    <div class="m-done" id="aDone" hidden>
+      <div class="big-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <h3>Application received.</h3>
+      <p>Thanks — we review every application and will email you if there's a fit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EMPLOYER LINK -->
+<div class="t-employer">
+  <p>Hiring instead? Build your global team with AMP.</p>
+  <a href="../" class="btn btn-yellow">AMP for employers &rarr;</a>
+</div>
+
+</main>
+
+<footer class="footer">
+  <a href="#top" class="logo big-logo"><span>Amp</span></a>
+  <p>AMP Talent — remote roles with global clients.<br>Placed, supported and trained every week.</p>
+  <div class="f-links">
+    <a href="../">AMP for employers</a>
+    <a href="https://www.instagram.com/amp.studioco/" target="_blank" rel="noopener">Instagram</a>
+  </div>
+  <p class="copy">© <span id="yr"></span> AMP studio co.</p>
+</footer>
+
+<div class="pill">
+  <button class="pill-side" id="menuBtn"><i></i>Open: <b>Menu</b></button>
+  <a href="#apply" class="pill-cta">Apply now</a>
+  <a href="#journey" class="pill-side"><i></i>View: <b>Process</b></a>
+</div>
+<div class="overlay" id="overlay">
+  <button class="close" id="closeBtn" aria-label="Close menu">×</button>
+  <nav>
+    <a href="#why">Why AMP</a><a href="#roles">Roles</a><a href="#academy">Academy</a><a href="#journey">How it works</a><a href="#faq">FAQ</a><a href="#apply">Apply</a><a href="../">For employers</a>
+  </nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var ov = document.getElementById('overlay');
+  document.getElementById('menuBtn').onclick = function () { ov.classList.add('open'); };
+  document.getElementById('closeBtn').onclick = function () { ov.classList.remove('open'); };
+  ov.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { ov.classList.remove('open'); }); });
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var els = document.querySelectorAll('.a-card, .roles, .ticks li, .look h2');
+  els.forEach(function (e) { e.classList.add('reveal'); });
+  var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
+  els.forEach(function (e) { io.observe(e); });
+
+  var form = document.getElementById('applyForm'), steps = form.querySelectorAll('.m-step');
+  var back = document.getElementById('aBack'), next = document.getElementById('aNext'), err = document.getElementById('aErr');
+  var ring = document.getElementById('aRing'), pct = document.getElementById('aPct');
+  var cur = 1, total = steps.length;
+  function setP(p) { ring.style.background = 'conic-gradient(var(--ink) ' + p + '%, rgba(17,17,17,.12) 0)'; pct.textContent = p + '%'; }
+  function show(n) {
+    cur = n;
+    steps.forEach(function (s) { s.classList.toggle('on', +s.dataset.step === n); });
+    back.hidden = n === 1;
+    next.innerHTML = n === total ? 'Submit application &rarr;' : 'Continue &rarr;';
+    setP(Math.round((n - 1) / total * 100));
+    err.textContent = '';
+  }
+  function valid(n) {
+    var s = form.querySelector('.m-step[data-step="' + n + '"]');
+    if (s.querySelectorAll('input[type=radio]').length && !s.querySelector('input[type=radio]:checked')) { err.textContent = 'Pick one to continue.'; return false; }
+    var bad = Array.prototype.filter.call(s.querySelectorAll('input[required], input[type=url]'), function (i) { return (i.required && !i.value.trim()) || !i.checkValidity(); });
+    if (bad.length) { err.textContent = bad[0].type === 'url' ? 'Please paste a full link starting with https://' : 'Please fill in your name and a valid email.'; bad[0].focus(); return false; }
+    return true;
+  }
+  form.querySelectorAll('input[type=radio]').forEach(function (r) {
+    r.addEventListener('change', function () { setTimeout(function () { if (cur < total && valid(cur)) show(cur + 1); }, 260); });
+  });
+  back.addEventListener('click', function () { if (cur > 1) show(cur - 1); });
+  form.addEventListener('input', function () { err.textContent = ''; });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!valid(cur)) return;
+    if (cur < total) { show(cur + 1); return; }
+    setP(100);
+    form.hidden = true;
+    document.getElementById('aDone').hidden = false;
+  });
+})();
+</script>
+<script src="../motion.js"></script>
+<script id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/248414960.js"></script>
+</body>
+</html>
