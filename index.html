@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="motion.css" />
 </head>
 <body>
 
@@ -21,6 +22,7 @@
     <a href="#talent">Talent</a>
     <a href="#academy">Academy</a>
     <a href="#process">How it works</a>
+    <a href="#faq">FAQ</a>
   </nav>
   <a href="#contact" class="btn btn-ink small">Book a call</a>
 </header>
@@ -30,10 +32,10 @@
 <!-- HERO -->
 <section class="hero">
   <h1 class="mega">
-    <span class="line">Global teams</span>
-    <span class="line indent">people <em class="swash">trust</em>.</span>
+    <span class="line">Gl<span class="swap"><span class="base">o</span><span class="alt">o</span></span>bal teams</span>
+    <span class="line indent">pe<span class="swap"><span class="base">o</span><span class="alt">o</span></span>ple <em class="swash">trust</em>.</span>
     <span class="line">Talent built</span>
-    <span class="line right">to last.</span>
+    <span class="line right">to l<span class="swap"><span class="base">a</span><span class="alt">a</span></span>st.</span>
     <span class="sticker s-yellow rot-l" style="top:0;right:0">We don't<br>disappear after<br>the hire</span>
     <span class="sticker s-burst" style="top:46%;right:2%"><span>Free weekly<br><b>Talent<br>Academy</b></span></span>
     <span class="sticker s-blue rot-r" style="top:82%;left:1%">Replacement<br>coverage*</span>
@@ -63,7 +65,7 @@
 <!-- ABOUT -->
 <section class="about light" id="about">
   <p class="eyebrow">About AMP</p>
-  <h2 class="big">We don't just help you <span class="outline">hire</span>. We help you build a team that <span class="hl">works</span>.</h2>
+  <h2 class="big" data-words>We don't just help you <span class="outline">hire</span>. We help you build a team that <span class="hl">works</span>.</h2>
   <div class="about-grid">
     <p>Most agencies send a stack of resumes and move on. AMP competes on the whole engagement: structured qualification before anyone reaches you, a proper onboarding, regular check-ins with both sides, free ongoing training for every placed professional, and a clear process when something isn't working.</p>
     <ul class="ticks">
@@ -72,6 +74,18 @@
       <li>Monthly reports that show what you're paying for</li>
       <li>Early intervention — before small issues become exits</li>
     </ul>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement" aria-label="What AMP does">
+  <div class="st-sticky">
+    <p class="st-text">We find talent <span class="slot" data-for="a"></span> clients trust, and build teams <span class="slot" data-for="b"></span> that last. Global in reach. <span class="slot" data-for="c"></span> <span class="scr">Human</span> in support. <span class="slot" data-for="d"></span></p>
+    <span class="fly" data-id="a" data-x="16" data-y="22" data-r="-14" style="background:var(--y);color:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></span>
+    <span class="fly round" data-id="b" data-x="84" data-y="18" data-r="12" style="background:var(--ink);color:var(--y)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></span>
+    <span class="fly" data-id="c" data-x="10" data-y="78" data-r="10" style="background:var(--red);color:#fff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-8-5.3-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></span>
+    <span class="fly round" data-id="d" data-x="88" data-y="76" data-r="-10" style="background:var(--blue);color:#fff"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+    <span class="st-hint">Keep scrolling</span>
   </div>
 </section>
 
@@ -94,13 +108,13 @@
 <!-- PROCESS -->
 <section class="process light" id="process">
   <p class="eyebrow">How it works</p>
-  <h2 class="mega-2 ink">From brief<br>to <span class="outline-ink">built</span> team.</h2>
+  <h2 class="mega-2 ink" data-words>From brief<br>to <span class="outline-ink">built</span> team.</h2>
   <div class="steps">
-    <div class="step"><span>01</span><h4>Discovery call</h4><p>We learn the role, your workflow, tools, budget and what "great" looks like.</p></div>
-    <div class="step"><span>02</span><h4>Source &amp; qualify</h4><p>Skills tests, work simulations, structured interviews, portfolio and reference checks.</p></div>
-    <div class="step"><span>03</span><h4>Shortlist</h4><p>3–5 candidates with assessment results, strengths, gaps and why they fit.</p></div>
-    <div class="step"><span>04</span><h4>Onboard</h4><p>First-week checklist, KPI alignment, tool orientation and a 30-day review.</p></div>
-    <div class="step"><span>05</span><h4>Support &amp; grow</h4><p>Check-ins at week 1, day 14, 30, 60, 90 and quarterly — plus weekly training.</p></div>
+    <div class="step" data-swing><span>01</span><h4>Discovery call</h4><p>We learn the role, your workflow, tools, budget and what "great" looks like.</p></div>
+    <div class="step" data-swing><span>02</span><h4>Source &amp; qualify</h4><p>Skills tests, work simulations, structured interviews, portfolio and reference checks.</p></div>
+    <div class="step" data-swing><span>03</span><h4>Shortlist</h4><p>3–5 candidates with assessment results, strengths, gaps and why they fit.</p></div>
+    <div class="step" data-swing><span>04</span><h4>Onboard</h4><p>First-week checklist, KPI alignment, tool orientation and a 30-day review.</p></div>
+    <div class="step" data-swing><span>05</span><h4>Support &amp; grow</h4><p>Check-ins at week 1, day 14, 30, 60, 90 and quarterly — plus weekly training.</p></div>
   </div>
 </section>
 
@@ -136,7 +150,7 @@
   <h2 class="mega-2">Pick how <span class="y">involved</span><br>you want us.</h2>
 
   <div class="packages">
-    <article class="pkg">
+    <article class="pkg" data-swing>
       <span class="num">01</span>
       <h3>Talent Placement</h3>
       <p class="pkg-sub">Find and place the right person.</p>
@@ -150,7 +164,7 @@
       <a href="#contact" class="btn btn-ghost-light">Ask about Placement</a>
     </article>
 
-    <article class="pkg featured">
+    <article class="pkg featured" data-swing>
       <span class="sticker s-red mini"><span>Most<br>popular</span></span>
       <span class="num">02</span>
       <h3>Managed Talent</h3>
@@ -166,7 +180,7 @@
       <a href="#contact" class="btn btn-ink">Ask about Managed</a>
     </article>
 
-    <article class="pkg">
+    <article class="pkg" data-swing>
       <span class="num">03</span>
       <h3>Strategic Workforce Partner</h3>
       <p class="pkg-sub">Everything in Managed, plus planning.</p>
@@ -187,7 +201,7 @@
 <section class="guarantee yellow-bg">
   <div class="g-head">
     <span class="seal">AMP<br><b>Talent<br>Success</b><br>Guarantee</span>
-    <h2 class="big">A defined process,<br>not empty promises.</h2>
+    <h2 class="big" data-words>A defined process,<br>not empty promises.</h2>
   </div>
   <ol class="g-list">
     <li><b>Every candidate</b> goes through structured qualification.</li>
@@ -199,6 +213,22 @@
   </ol>
 </section>
 
+<!-- COMPARE -->
+<section class="compare dark" id="why">
+  <p class="eyebrow">Why AMP</p>
+  <h2 class="big" data-words>Not just a <span class="y">resume</span> in your inbox.</h2>
+  <div class="cmp" role="table">
+    <div class="cmp-row head" role="row"><span role="columnheader"></span><span role="columnheader">Hiring on your own</span><span role="columnheader">Resume-forwarding agency</span><span role="columnheader" class="amp">AMP</span></div>
+    <div class="cmp-row" role="row"><span role="rowheader">Skills-tested shortlist</span><span>—</span><span>Sometimes</span><span class="amp">✓</span></div>
+    <div class="cmp-row" role="row"><span role="rowheader">Structured onboarding</span><span>—</span><span>—</span><span class="amp">✓</span></div>
+    <div class="cmp-row" role="row"><span role="rowheader">Dedicated success manager</span><span>—</span><span>—</span><span class="amp">✓</span></div>
+    <div class="cmp-row" role="row"><span role="rowheader">Check-ins with you and your talent</span><span>—</span><span>—</span><span class="amp">✓</span></div>
+    <div class="cmp-row" role="row"><span role="rowheader">Free weekly training for talent</span><span>—</span><span>—</span><span class="amp">✓</span></div>
+    <div class="cmp-row" role="row"><span role="rowheader">Monthly performance reports</span><span>—</span><span>—</span><span class="amp">✓</span></div>
+    <div class="cmp-row" role="row"><span role="rowheader">Intervention &amp; replacement process</span><span>—</span><span>Varies</span><span class="amp">✓*</span></div>
+  </div>
+</section>
+
 <!-- TALENT -->
 <section class="split light" id="talent">
   <div class="roles">
@@ -206,7 +236,7 @@
   </div>
   <div>
     <p class="eyebrow">For talent</p>
-    <h2 class="big ink">Work with global clients.<br>Keep <span class="hl">levelling up</span>.</h2>
+    <h2 class="big ink" data-words>Work with global clients.<br>Keep <span class="hl">levelling up</span>.</h2>
     <p class="lead ink">Join AMP's talent network. Get matched to roles that fit, an onboarding that sets you up to win, someone to talk to when work gets hard, and free training every week.</p>
     <a href="#contact" class="btn btn-ink">Join the talent network</a>
   </div>
@@ -234,6 +264,20 @@
   <ul class="ind-list">
     <li>SaaS &amp; tech</li><li>Digital agencies</li><li>E-commerce</li><li>Real estate</li><li>Professional services</li><li>Consulting</li><li>Financial services</li><li>Healthcare admin</li><li>Customer support</li>
   </ul>
+</section>
+
+<!-- FAQ -->
+<section class="faq light" id="faq">
+  <p class="eyebrow">FAQ</p>
+  <h2 class="mega-2 ink">Good <span class="outline-ink">questions</span>.</h2>
+  <div class="faq-list">
+    <details><summary>What does AMP actually do?</summary><p>We source and qualify professionals, present a small shortlist, help with interviews and onboarding — and, on managed plans, stay involved with check-ins, training, monthly reports and support for as long as the engagement runs.</p></details>
+    <details><summary>What roles can you fill?</summary><p>Virtual and executive assistants, marketing specialists, graphic designers, video editors, software developers, customer support and data &amp; operations roles — and other remote professional roles on request.</p></details>
+    <details><summary>How is pricing structured?</summary><p>It depends on the package: a one-time placement fee, a monthly talent management fee, or both. Every engagement is quoted after a free discovery call.</p></details>
+    <details><summary>What happens if a placement isn't working?</summary><p>We step in early: we talk to you and your talent separately, find the cause, and agree an improvement plan. If a replacement is needed, eligible placements are covered under your agreed contract terms.</p></details>
+    <details><summary>Who manages the talent day to day?</summary><p>You direct the daily work. On managed plans, AMP handles check-ins, support, training and performance reviews alongside you.</p></details>
+    <details><summary>I'm a professional — how do I join?</summary><p>Send us a note through the form below with "I'm talent" selected. Placed professionals get free weekly Talent Academy sessions.</p></details>
+  </div>
 </section>
 
 <!-- CONTACT -->
@@ -281,10 +325,12 @@
 <div class="overlay" id="overlay">
   <button class="close" id="closeBtn" aria-label="Close menu">×</button>
   <nav>
-    <a href="#about">About</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#talent">Talent</a><a href="#academy">Academy</a><a href="#process">How it works</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#talent">Talent</a><a href="#academy">Academy</a><a href="#process">How it works</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
   </nav>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
 <script src="script.js"></script>
+<script src="motion.js"></script>
 </body>
 </html>
