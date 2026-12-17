@@ -25,6 +25,25 @@
 .proof .quotes{margin-top:30px}
 @media (max-width:700px){.hero-proof{margin-top:30px}.hp-facts span{font-size:13px}.hp-brands{font-size:17px}}
 </style>
+<style>
+.price-lead{max-width:640px;opacity:.8;font-size:17px;margin-top:14px}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:6px 0 16px}
+.price b{font-family:var(--display);font-weight:400;font-size:52px;line-height:1}
+.price span,.price small{font-size:14px;opacity:.75}
+.pkg-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:auto}
+.paylink{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.hidden{display:none!important}
+</style>
+<script>
+/* Payment links (PayPal, PayMongo or Wise): paste each link between the quotes to show the button */
+window.AMP_PAY = { placement: '', managed: '' };
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-pay]').forEach(function (a) {
+    var u = window.AMP_PAY[a.dataset.pay];
+    if (u) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.classList.remove('hidden'); }
+  });
+});
+</script>
 </head>
 <body>
 
@@ -38,7 +57,7 @@
     <a href="#why">Why AMP</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <span style="display:flex;gap:10px;align-items:center"><a href="app/" class="btn small" style="background:rgba(20,33,61,.78);color:var(--cream);border-color:rgba(251,246,233,.35);backdrop-filter:blur(8px)">Log in</a><a href="#book" class="btn btn-ink small">Book a call</a></span>
+  <span style="display:flex;gap:10px;align-items:center"><a href="#book" class="btn btn-ink small">Book a discovery call</a></span>
 </header>
 
 <main id="top">
@@ -95,14 +114,16 @@
 
 <!-- SERVICES / PACKAGES -->
 <section class="services dark" id="services">
-  <p class="eyebrow">Services</p>
+  <p class="eyebrow">Services &amp; pricing</p>
   <h2 class="mega-2">Pick how <span class="y">involved</span><br>you want us.</h2>
+  <p class="price-lead">Simple, upfront pricing. Your talent's salary is agreed separately and paid directly to them, so you always see exactly what AMP charges.</p>
 
   <div class="packages">
     <article class="pkg" data-swing>
       <span class="num">01</span>
       <h3>Talent Placement</h3>
       <p class="pkg-sub">Find and place the right person.</p>
+      <p class="price"><b>$650</b><span>one-time, per hire</span></p>
       <ul>
         <li>Candidate sourcing</li>
         <li>Qualification &amp; skills assessment</li>
@@ -110,7 +131,7 @@
         <li>Onboarding assistance</li>
         <li>Replacement coverage*</li>
       </ul>
-      <a href="#book" class="btn btn-ghost-light">Ask about Placement</a>
+      <div class="pkg-ctas"><a href="#book" class="btn btn-ghost-light">Book a discovery call</a><a href="#" class="paylink hidden" data-pay="placement">Pay now &rarr;</a></div>
     </article>
 
     <article class="pkg featured" data-swing>
@@ -118,6 +139,7 @@
       <span class="num">02</span>
       <h3>Managed Talent</h3>
       <p class="pkg-sub">Everything in Placement, plus we stay on.</p>
+      <p class="price"><b>$399</b><span>per month, per talent</span></p>
       <ul>
         <li>Regular talent check-ins</li>
         <li>Client satisfaction monitoring</li>
@@ -126,13 +148,14 @@
         <li>Dedicated Talent Success Manager</li>
         <li>Issue resolution &amp; replacement coordination</li>
       </ul>
-      <a href="#book" class="btn btn-ink">Ask about Managed</a>
+      <div class="pkg-ctas"><a href="#book" class="btn btn-ink">Book a discovery call</a><a href="#" class="paylink hidden" data-pay="managed">Start now &rarr;</a></div>
     </article>
 
     <article class="pkg" data-swing>
       <span class="num">03</span>
       <h3>Strategic Workforce Partner</h3>
       <p class="pkg-sub">Everything in Managed, plus planning.</p>
+      <p class="price"><small>from</small> <b>$899</b><span>per month + $450 per hire</span></p>
       <ul>
         <li>Quarterly business reviews</li>
         <li>Workforce planning &amp; hiring forecasts</li>
@@ -140,10 +163,10 @@
         <li>Workforce optimisation recommendations</li>
         <li>Team development recommendations</li>
       </ul>
-      <a href="#book" class="btn btn-ghost-light">Ask about Partner</a>
+      <div class="pkg-ctas"><a href="#book" class="btn btn-ghost-light">Book a discovery call</a></div>
     </article>
   </div>
-  <p class="fine">*Replacement coverage applies to eligible placements under the agreed contract terms. Pricing is tailored to each engagement — book a call for a quote.</p>
+  <p class="fine">Prices in USD. Pay online by card, or by invoice after your discovery call. Managed plans have a 3-month minimum. *Replacement coverage applies to eligible placements under the agreed contract terms.</p>
 </section>
 
 <!-- PROOF -->
@@ -197,7 +220,7 @@
   <div class="faq-list">
     <details><summary>What does AMP actually do?</summary><p>We source and qualify professionals, present a small shortlist, help with interviews and onboarding — and, on managed plans, stay involved with check-ins, training, monthly reports and support for as long as the engagement runs.</p></details>
     <details><summary>What roles can you fill?</summary><p>Virtual and executive assistants, marketing specialists, graphic designers, video editors, software developers, customer support and data &amp; operations roles — and other remote professional roles on request.</p></details>
-    <details><summary>How is pricing structured?</summary><p>It depends on the package: a one-time placement fee, a monthly talent management fee, or both. Every engagement is quoted after a free discovery call.</p></details>
+    <details><summary>How is pricing structured?</summary><p>Talent Placement is a one-time $650 fee per hire. Managed Talent is $399 per month per talent, with a 3-month minimum. Strategic Workforce Partner starts at $899 per month plus $450 per hire. Your talent's salary is agreed with you and paid to them directly, on top of AMP's fee.</p></details>
     <details><summary>What happens if a placement isn't working?</summary><p>We step in early: we talk to you and your talent separately, find the cause, and agree an improvement plan. If a replacement is needed, eligible placements are covered under your agreed contract terms.</p></details>
     <details><summary>Do you train the people you place?</summary><p>Yes. On Managed Talent, every placed professional joins our free weekly Talent Academy (AI tools, automation, communication, design and more), and training completed shows up in your monthly report.</p></details>
     <details><summary>Who manages the talent day to day?</summary><p>You direct the daily work. On managed plans, AMP handles check-ins, support, training and performance reviews alongside you.</p></details>
@@ -606,7 +629,7 @@
 <div class="overlay" id="overlay">
   <button class="close" id="closeBtn" aria-label="Close menu">×</button>
   <nav>
-    <a href="#process">How it works</a><a href="#services">Services</a><a href="#proof">Results</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#book">Book a call</a><a href="talent/">Careers</a><a href="app/">Log in</a>
+    <a href="#process">How it works</a><a href="#services">Services</a><a href="#proof">Results</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#book">Book a call</a><a href="talent/">Careers</a>
   </nav>
 </div>
 
