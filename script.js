@@ -14,7 +14,8 @@ var io = new IntersectionObserver(function (entries) {
 els.forEach(function (e) { io.observe(e); });
 
 // contact form -> email
-document.getElementById('contactForm').addEventListener('submit', function (e) {
+var cf = document.getElementById('contactForm');
+if (cf) cf.addEventListener('submit', function (e) {
   e.preventDefault();
   var f = new FormData(e.target);
   var subject = '[AMP website] ' + f.get('type') + ' enquiry from ' + f.get('name');
