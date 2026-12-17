@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Kaushan+Script&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../portal/portal.css" />
 <link rel="stylesheet" href="../portal/extra.css" />
+<link rel="stylesheet" href="../portal/admin.css" />
 </head>
 <body>
 
@@ -71,7 +72,7 @@
   </aside>
   <div class="main">
     <header class="top">
-      <b id="topTitle" style="font-size:15px"></b>
+      <div class="tt"><b id="topTitle"></b><small id="topDate"></small></div>
       <div class="right"><button class="btn ghost sm" id="logout">Log out</button></div>
     </header>
     <section class="view on" id="view"></section>
@@ -145,14 +146,22 @@
   });
 
   // ---------- nav ----------
-  var NAV = {
-    client: [['overview', 'Overview'], ['time', 'Time tracker'], ['team', 'My team'], ['shortlist', 'Shortlist'], ['request', 'Request a role'], ['invoices', 'Invoices'], ['support', 'Support']],
-    talent: [['overview', 'Overview'], ['time', 'Time tracker'], ['roles', 'Open roles'], ['profile', 'Profile'], ['academy', 'Academy'], ['support', 'Support']]
+  var GROUPS = {
+    client: [['Your team', [['overview', 'Overview', 'home'], ['time', 'Time tracker', 'clock'], ['team', 'My team', 'users']]], ['Hiring', [['shortlist', 'Shortlist', 'star'], ['request', 'Request a role', 'plus']]], ['Account', [['invoices', 'Invoices', 'doc'], ['support', 'Support', 'chat']]]],
+    talent: [['Work', [['overview', 'Overview', 'home'], ['time', 'Time tracker', 'clock']]], ['Grow', [['roles', 'Open roles', 'brief'], ['academy', 'Academy', 'cap'], ['profile', 'Profile', 'user']]], ['Help', [['support', 'Support', 'chat']]]]
   };
-  function navFor() { return NAV[profile.role] || NAV.talent; }
+  var ICON = {
+    home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+    users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 20c0-3-2-5-5-5', user: 'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6',
+    star: 'M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z', plus: 'M12 5v14M5 12h14', doc: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7',
+    chat: 'M4 5h16v11H9l-5 4z', brief: 'M3 8h18v12H3zM8 8V5h8v3', cap: 'M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5'
+  };
+  function ico(k) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICON[k] + '"/></svg>'; }
+  function groupsFor() { return GROUPS[profile.role] || GROUPS.talent; }
+  function navFor() { var l = []; groupsFor().forEach(function (g) { l = l.concat(g[1]); }); return l; }
   function buildNav() {
-    var html = navFor().map(function (it) { return '<a href="#' + it[0] + '"><i></i>' + it[1] + '</a>'; }).join('');
-    $('nav').innerHTML = html; $('mobTabs').innerHTML = html;
+    $('nav').innerHTML = groupsFor().map(function (g) { return '<div class="ngroup"><span class="nlabel">' + esc(g[0]) + '</span>' + g[1].map(function (n) { return '<a href="#' + n[0] + '">' + ico(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('') + '</div>'; }).join('');
+    $('mobTabs').innerHTML = navFor().map(function (n) { return '<a href="#' + n[0] + '">' + ico(n[2]) + '<span>' + n[1] + '</span></a>'; }).join('');
     $('sideTitle').textContent = profile.role === 'client' ? 'Client portal' : 'Talent portal';
     $('meName').textContent = profile.full_name || profile.email;
     $('meAv').textContent = A.initials(profile.full_name || profile.email);
@@ -169,6 +178,7 @@
     fn().catch(A.err);
   }
   window.addEventListener('hashchange', route);
+  $('topDate').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
 
   A.oauthInit('/app/');
 
@@ -189,6 +199,11 @@
     if (r.data.session && location.hash.indexOf('type=recovery') === -1) boot(r.data.session.user);
   });
 
+  function hello(title, line, acts) {
+    var hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+    var first = ((profile.full_name || '').split(' ')[0]) || 'there';
+    return '<section class="hello"><div><small>' + esc(new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })) + '</small><h1>' + esc(greet) + ',<br><span>' + esc(first) + '</span>.</h1><p>' + line + '</p></div><div class="hello-acts">' + acts + '</div></section>';
+  }
   function head(t, p, btn) { return '<div class="v-head"><div><h1>' + esc(t) + '</h1><p>' + esc(p) + '</p></div>' + (btn || '') + '</div>'; }
   function q(p) { return p.then(function (r) { if (r.error) throw r.error; return r.data; }); }
 
@@ -265,10 +280,15 @@
     overview: function () {
       return Promise.all([
         q(sb.from('client_requests').select('*').order('created_at', { ascending: false })),
-        q(sb.from('placements').select('*'))
+        q(sb.from('placements').select('*')),
+        q(sb.from('time_entries').select('placement_id,ended_at').is('ended_at', null))
       ]).then(function (res) {
-        var reqs = res[0], team = res[1];
-        view.innerHTML = head('Welcome, ' + (profile.full_name || '').split(' ')[0], 'Your hiring with AMP at a glance.', '<a class="btn y" href="#request">+ Request a new role</a>') +
+        var reqs = res[0], team = res[1], openTe = res[2];
+        var act = team.filter(function (p) { return p.health !== 'Ended'; });
+        var on = act.filter(function (p) { return openTe.some(function (e) { return e.placement_id === p.id; }); }).length;
+        var sl = reqs.filter(function (r) { return r.status === 'Shortlist sent'; }).length;
+        view.innerHTML = hello('', act.length ? '<b>' + on + ' of ' + act.length + '</b> of your team ' + (on === 1 ? 'is' : 'are') + ' working right now.' + (sl ? ' You have a <b>shortlist to review</b>.' : '') : (reqs.length ? 'AMP is working on your hiring request. We\'ll post your shortlist here.' : 'Tell us who you need and AMP will source and shortlist for you.'),
+          '<a class="btn y" href="#time">Open time tracker</a><a class="btn hollow" href="#request">+ Request a role</a>') +
           (reqs.length ? reqs.map(function (r) {
             return '<div class="card"><h3>' + esc(r.role_needed || 'Role') + (r.hires_needed ? ' × ' + esc(r.hires_needed) : '') + ' ' + A.badge(r.status) + '</h3>' + A.stepper(STEPS, r.status === 'Closed' ? 'Placed' : r.status) +
               '<p style="color:var(--mut);font-size:14px;margin-top:12px">Requested ' + A.date(r.created_at) + (r.work_hours ? ' · ' + esc(r.work_hours) : '') + (r.status === 'Shortlist sent' ? ' · <a href="#shortlist"><b>Review your shortlist &rarr;</b></a>' : '') + '</p></div>';
@@ -379,7 +399,8 @@
       ]).then(function (res) {
         var apps = res[0], pl = res[1];
         var p = profile, fields = [p.full_name, p.headline, p.skills, p.portfolio_link, p.country], pct = Math.round(fields.filter(Boolean).length / fields.length * 100);
-        view.innerHTML = head('Hi, ' + ((p.full_name || '').split(' ')[0] || 'there'), 'Here is where your AMP journey stands.', '<a class="btn y" href="#profile">Edit profile</a>') +
+        view.innerHTML = hello('', pl.length ? 'You\'re placed as <b>' + esc(pl[0].role_title || 'AMP talent') + '</b>. Clock in when you start work.' : 'Here is where your AMP journey stands.',
+          (pl.length ? '<a class="btn y" href="#time">Clock in / out</a>' : '') + '<a class="btn hollow" href="#profile">Edit profile</a>') +
           (pl.length ? pl.map(function (x) { return '<div class="card"><h3>Placed: ' + esc(x.role_title || '') + ' ' + A.badge(x.health) + '</h3><p style="color:var(--mut);font-size:14px">Started ' + A.date(x.start_date) + (x.next_checkin ? ' · next check-in ' + A.date(x.next_checkin) : '') + '</p></div>'; }).join('') : '') +
           (apps.length ? apps.map(function (a) {
             return '<div class="card"><h3>Application: ' + esc(a.talent_role || '') + ' ' + A.badge(a.stage) + '</h3>' + (a.stage === 'Not a fit' ? '<p style="color:var(--mut)">Thanks for applying. This role was not a match right now — we keep your profile for future roles.</p>' : A.stepper(TSTEPS, a.stage)) + '<p style="color:var(--mut);font-size:14px;margin-top:12px">Applied ' + A.date(a.created_at) + '</p></div>';
