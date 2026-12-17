@@ -44,6 +44,36 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+<style>
+.mega{font-size:clamp(54px,10.5vw,184px)}
+.portalsec{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center;padding:120px 4vw}
+.ps-lead{font-size:18px;line-height:1.55;max-width:520px;margin:18px 0 20px;opacity:.85}
+.ps-list{list-style:none;margin:0 0 30px;display:grid;gap:10px}
+.ps-list li{display:flex;gap:10px;font-weight:500}
+.ps-list li::before{content:"✓";font-weight:700;color:var(--ink);background:var(--y);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;flex:none}
+.ps-frame{background:#fff;border:2px solid var(--ink);border-radius:24px;box-shadow:10px 10px 0 var(--ink);overflow:hidden;transition:transform .3s}
+.ps-frame:hover{transform:translateY(-2px)}
+.ps-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;background:var(--ink);color:var(--cream);font-size:13px}
+.ps-bar i{width:10px;height:10px;border-radius:50%;background:rgba(251,246,233,.35)}
+.ps-bar span{margin-left:10px;opacity:.8}
+.ps-body{padding:22px;display:grid;gap:14px;color:var(--ink)}
+.ps-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ps-who{display:flex;gap:12px;align-items:center}
+.ps-who b{width:40px;height:40px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:14px}
+.ps-who small{display:block;font-size:13px;opacity:.6}
+.ps-on{background:#e3f4e8;color:#1f7a3f;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+.ps-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ps-kpis div{border:2px solid var(--ink);border-radius:16px;padding:12px}
+.ps-kpis div.today{background:var(--y)}
+.ps-kpis small{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.7}
+.ps-kpis strong{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1}
+.ps-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;height:110px;align-items:end;padding-top:6px}
+.ps-bars span{height:var(--h);background:var(--ink);border-radius:8px 8px 3px 3px}
+.ps-days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;text-align:center;font-size:12px;opacity:.6;margin-top:-6px}
+.ps-log{display:flex;justify-content:space-between;gap:10px;border-top:1px solid rgba(20,33,61,.12);padding-top:10px;font-size:14px}
+.ps-log span:first-child{font-weight:700}
+@media (max-width:900px){.portalsec{grid-template-columns:1fr;padding:80px 6vw;gap:40px}.ps-kpis strong{font-size:22px}.ps-log{flex-direction:column;gap:2px}}
+</style>
 </head>
 <body>
 
@@ -53,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <nav class="toplinks">
     <a href="#process">How it works</a>
     <a href="#services">Services</a>
-    <a href="#proof">Results</a>
+    <a href="#portal">Client portal</a>
     <a href="#why">Why AMP</a>
     <a href="#faq">FAQ</a>
   </nav>
@@ -65,27 +95,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- HERO -->
 <section class="hero">
   <h1 class="mega">
-    <span class="line">Gl<span class="swap"><span class="base">o</span><span class="alt">o</span></span>bal teams</span>
-    <span class="line indent">pe<span class="swap"><span class="base">o</span><span class="alt">o</span></span>ple <em class="swash">trust</em>.</span>
-    <span class="line">Talent built</span>
-    <span class="line right">to l<span class="swap"><span class="base">a</span><span class="alt">a</span></span>st.</span>
-    <span class="sticker s-yellow rot-l" style="top:0;right:0">We don't<br>disappear after<br>the hire</span>
-    <span class="sticker s-burst" style="top:46%;right:2%"><span>Free weekly<br><b>Talent<br>Academy</b></span></span>
-    <span class="sticker s-blue rot-r" style="top:82%;left:1%">Replacement<br>coverage*</span>
-    <span class="sticker s-red" style="top:80%;left:31%"><span>Free<br>hiring<br>consult</span></span>
+    <span class="line">Remote talent</span>
+    <span class="line indent">fr<span class="swap"><span class="base">o</span><span class="alt">o</span></span>m the</span>
+    <span class="line right">Philippines,</span>
+    <span class="line">managed for y<span class="swap"><span class="base">o</span><span class="alt">o</span></span>u.</span>
+    <span class="sticker s-red" style="top:2%;right:1%"><span>Free<br>discovery<br>call</span></span>
   </h1>
 
 
   <div class="hero-foot">
-    <p>AMP connects international companies with qualified professionals — then stays involved to qualify, develop, support and manage them.</p>
+    <p>We find, skills-test and shortlist Filipino assistants, marketers, designers, editors and developers for international teams — then stay on with training, check-ins and monthly reports.</p>
     <div class="hero-ctas">
-      <a href="#book" class="btn btn-yellow">Book a free call</a>
+      <a href="#book" class="btn btn-yellow">Book a discovery call</a>
       <a href="#services" class="btn btn-ghost">See services</a>
     </div>
     <p class="micro">Free 30-minute consult · No commitment</p>
   </div>
   <div class="hero-proof">
-    <div class="hp-facts"><span><b>3–5</b> skills-tested candidates per role</span><span><b>Weekly</b> training for your hire</span><span><b>Check-ins</b> at week 1 to day 90</span></div>
+    <div class="hp-facts"><span><b>From $650</b> per hire</span><span><b>3–5</b> skills-tested candidates per role</span><span><b>Weekly</b> training for your hire</span><span><b>Check-ins</b> at week 1 to day 90</span></div>
     <div class="hp-brands"><small>Trusted by</small><b>Amena Homes</b><i>✦</i><b>Roberton Real Estate</b><i>✦</i><b>Homily</b></div>
   </div>
   <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,60 C360,140 1080,-20 1440,60 L1440,120 L0,120 Z"/></svg>
@@ -102,24 +129,24 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- PROCESS -->
 <section class="process light" id="process">
   <p class="eyebrow">How it works</p>
-  <h2 class="mega-2 ink" data-words>From brief<br>to <span class="outline-ink">built</span> team.</h2>
+  <h2 class="mega-2 ink">How hiring<br>with AMP <span class="outline-ink">works</span>.</h2>
   <div class="steps">
-    <div class="step" data-swing><span>01</span><h4>Discovery call</h4><p>We learn the role, your workflow, tools, budget and what "great" looks like.</p></div>
-    <div class="step" data-swing><span>02</span><h4>Source &amp; qualify</h4><p>Skills tests, work simulations, structured interviews, portfolio and reference checks.</p></div>
-    <div class="step" data-swing><span>03</span><h4>Shortlist</h4><p>3–5 candidates with assessment results, strengths, gaps and why they fit.</p></div>
-    <div class="step" data-swing><span>04</span><h4>Onboard</h4><p>First-week checklist, KPI alignment, tool orientation and a 30-day review.</p></div>
-    <div class="step" data-swing><span>05</span><h4>Support &amp; grow</h4><p>Check-ins at week 1, day 14, 30, 60, 90 and quarterly — plus weekly training.</p></div>
+    <div class="step"><span>01</span><h4>Discovery call</h4><p>We learn the role, your workflow, tools, budget and what "great" looks like.</p></div>
+    <div class="step"><span>02</span><h4>Source &amp; qualify</h4><p>Skills tests, work simulations, structured interviews, portfolio and reference checks.</p></div>
+    <div class="step"><span>03</span><h4>Shortlist</h4><p>3–5 candidates with assessment results, strengths, gaps and why they fit.</p></div>
+    <div class="step"><span>04</span><h4>Onboard</h4><p>First-week checklist, KPI alignment, tool orientation and a 30-day review.</p></div>
+    <div class="step"><span>05</span><h4>Support &amp; grow</h4><p>Check-ins at week 1, day 14, 30, 60, 90 and quarterly — plus weekly training.</p></div>
   </div>
 </section>
 
 <!-- SERVICES / PACKAGES -->
 <section class="services dark" id="services">
   <p class="eyebrow">Services &amp; pricing</p>
-  <h2 class="mega-2">Pick how <span class="y">involved</span><br>you want us.</h2>
+  <h2 class="mega-2">Services<br>&amp; <span class="y">prices</span>.</h2>
   <p class="price-lead">Simple, upfront pricing. Your talent's salary is agreed separately and paid directly to them, so you always see exactly what AMP charges.</p>
 
   <div class="packages">
-    <article class="pkg" data-swing>
+    <article class="pkg">
       <span class="num">01</span>
       <h3>Talent Placement</h3>
       <p class="pkg-sub">Find and place the right person.</p>
@@ -134,7 +161,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="pkg-ctas"><a href="#book" class="btn btn-ghost-light">Book a discovery call</a><a href="#" class="paylink hidden" data-pay="placement">Pay now &rarr;</a></div>
     </article>
 
-    <article class="pkg featured" data-swing>
+    <article class="pkg featured">
       <span class="sticker s-red mini"><span>Most<br>popular</span></span>
       <span class="num">02</span>
       <h3>Managed Talent</h3>
@@ -151,7 +178,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <div class="pkg-ctas"><a href="#book" class="btn btn-ink">Book a discovery call</a><a href="#" class="paylink hidden" data-pay="managed">Start now &rarr;</a></div>
     </article>
 
-    <article class="pkg" data-swing>
+    <article class="pkg">
       <span class="num">03</span>
       <h3>Strategic Workforce Partner</h3>
       <p class="pkg-sub">Everything in Managed, plus planning.</p>
@@ -167,6 +194,28 @@ document.addEventListener('DOMContentLoaded', function () {
     </article>
   </div>
   <p class="fine">Prices in USD. Pay online by card, or by invoice after your discovery call. Managed plans have a 3-month minimum. *Replacement coverage applies to eligible placements under the agreed contract terms.</p>
+</section>
+
+<!-- CLIENT PORTAL -->
+<section class="portalsec light" id="portal">
+  <div class="ps-copy">
+    <p class="eyebrow">Client portal</p>
+    <h2 class="big ink">See your team's <span class="hl">hours</span> live.</h2>
+    <p class="ps-lead">Every AMP client gets a private dashboard: who is working right now, hours by day and week, shortlists to review, monthly reports and invoices in one place.</p>
+    <ul class="ps-list"><li>Live clock-in status for each team member</li><li>Hours today, this week and this month</li><li>Shortlists you approve with one click</li></ul>
+    <a href="#book" class="btn btn-ink">Book a discovery call</a>
+  </div>
+  <div class="ps-frame" aria-hidden="true">
+    <div class="ps-bar"><i></i><i></i><i></i><span>AMP client portal · Time tracker</span></div>
+    <div class="ps-body">
+      <div class="ps-row"><div class="ps-who"><b>JR</b><div><strong>Executive assistant</strong><small>US hours · since Oct</small></div></div><span class="ps-on">● Working now</span></div>
+      <div class="ps-kpis"><div class="today"><small>Today</small><strong>3:42:10</strong></div><div><small>This week</small><strong>27h 15m</strong></div><div><small>This month</small><strong>112h</strong></div></div>
+      <div class="ps-bars"><span style="--h:78%"></span><span style="--h:92%"></span><span style="--h:85%"></span><span style="--h:96%"></span><span style="--h:46%"></span><span style="--h:8%"></span><span style="--h:8%"></span></div>
+      <div class="ps-days"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="ps-log"><span>9:02 AM – now</span><span>Inbox &amp; calendar</span></div>
+      <div class="ps-log"><span>Yesterday · 8h 05m</span><span>CRM clean-up, client follow-ups</span></div>
+    </div>
+  </div>
 </section>
 
 <!-- PROOF -->
@@ -188,17 +237,17 @@ document.addEventListener('DOMContentLoaded', function () {
     @media (max-width:800px){.quotes{grid-template-columns:1fr}.quote,.quote:nth-child(1),.quote:nth-child(2){transform:none}}
   </style>
   <p class="eyebrow">In our clients' words</p>
-  <h2 class="big ink" data-words>Kind words we <span class="hl">keep</span>.</h2>
+  <h2 class="big ink">What clients <span class="hl">say</span>.</h2>
   <div class="quotes">
-    <figure class="quote" data-swing><p>So incredible, I am truly blown away by your work and work ethic. Thank you so much!</p><small><b>A</b>AMP client · message shared on @amp.studioco</small></figure>
-    <figure class="quote" data-swing><p>Thank you, you're doing great work.</p><small><b>A</b>AMP client · message shared on @amp.studioco</small></figure>
+    <figure class="quote"><p>So incredible, I am truly blown away by your work and work ethic. Thank you so much!</p><small><b>A</b>AMP client · message shared on @amp.studioco</small></figure>
+    <figure class="quote"><p>Thank you, you're doing great work.</p><small><b>A</b>AMP client · message shared on @amp.studioco</small></figure>
   </div>
 </section>
 
 <!-- COMPARE -->
 <section class="compare dark" id="why">
   <p class="eyebrow">Why AMP</p>
-  <h2 class="big" data-words>Not just a <span class="y">resume</span> in your inbox.</h2>
+  <h2 class="big">AMP vs. <span class="y">hiring</span> on your own.</h2>
   <div class="cmp" role="table">
     <div class="cmp-row head" role="row"><span role="columnheader"></span><span role="columnheader">Hiring on your own</span><span role="columnheader">Resume-forwarding agency</span><span role="columnheader" class="amp">AMP</span></div>
     <div class="cmp-row" role="row"><span role="rowheader">Skills-tested shortlist</span><span>—</span><span>Sometimes</span><span class="amp">✓</span></div>
@@ -216,7 +265,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- FAQ -->
 <section class="faq light" id="faq">
   <p class="eyebrow">FAQ</p>
-  <h2 class="mega-2 ink">Good <span class="outline-ink">questions</span>.</h2>
+  <h2 class="mega-2 ink">Questions <span class="outline-ink">clients</span> ask.</h2>
   <div class="faq-list">
     <details><summary>What does AMP actually do?</summary><p>We source and qualify professionals, present a small shortlist, help with interviews and onboarding — and, on managed plans, stay involved with check-ins, training, monthly reports and support for as long as the engagement runs.</p></details>
     <details><summary>What roles can you fill?</summary><p>Virtual and executive assistants, marketing specialists, graphic designers, video editors, software developers, customer support and data &amp; operations roles — and other remote professional roles on request.</p></details>
@@ -298,8 +347,8 @@ document.addEventListener('DOMContentLoaded', function () {
     @media (max-width:600px){.match{padding:24px}.m-fields{grid-template-columns:1fr}.m-nav .btn{padding:14px 20px;font-size:15px}}
   </style>
   <div>
-    <p class="eyebrow">Find your talent match</p>
-    <h2 class="mega-2">Get<br><span class="y">matched</span>.</h2>
+    <p class="eyebrow">Free 30-minute call</p>
+    <h2 class="mega-2">Book a<br><span class="y">discovery</span> call.</h2>
     <p class="lead">Answer five quick questions so we come prepared, then pick a time for your free 30-minute consult. No commitment.</p>
     <ul class="ticks" style="color:var(--cream)">
       <li style="border-color:rgba(251,246,233,.2)">Takes under a minute</li>
@@ -623,13 +672,13 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- Floating pill nav (crency style) -->
 <div class="pill">
   <button class="pill-side" id="menuBtn"><i></i>Open: <b>Menu</b></button>
-  <a href="#book" class="pill-cta">Get matched</a>
+  <a href="#book" class="pill-cta">Book a discovery call</a>
   <a href="#services" class="pill-side"><i></i>View: <b>Services</b></a>
 </div>
 <div class="overlay" id="overlay">
   <button class="close" id="closeBtn" aria-label="Close menu">×</button>
   <nav>
-    <a href="#process">How it works</a><a href="#services">Services</a><a href="#proof">Results</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#book">Book a call</a><a href="talent/">Careers</a>
+    <a href="#process">How it works</a><a href="#services">Services</a><a href="#portal">Client portal</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#book">Book a call</a><a href="talent/">Careers</a>
   </nav>
 </div>
 

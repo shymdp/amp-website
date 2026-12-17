@@ -5,13 +5,6 @@ overlay.querySelectorAll('a').forEach(function (a) { a.onclick = function () { o
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 
-// reveal on scroll
-var els = document.querySelectorAll('.big, .mega-2, .path-card, .pkg, .step, .g-list li, .a-card, .report, .roles, .ind-list li, .ticks li');
-els.forEach(function (e) { e.classList.add('reveal'); });
-var io = new IntersectionObserver(function (entries) {
-  entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-}, { threshold: 0.12 });
-els.forEach(function (e) { io.observe(e); });
 
 // contact form -> email
 var cf = document.getElementById('contactForm');
