@@ -74,6 +74,37 @@ document.addEventListener('DOMContentLoaded', function () {
 .ps-log span:first-child{font-weight:700}
 @media (max-width:900px){.portalsec{grid-template-columns:1fr;padding:80px 6vw;gap:40px}.ps-kpis strong{font-size:22px}.ps-log{flex-direction:column;gap:2px}}
 </style>
+<style>
+/* UX + conversion pass */
+.mega{font-size:clamp(46px,min(10.5vw,15.5vh),184px)}
+.hero{padding-top:108px}
+.hero-foot{margin-top:28px}
+.pill{transition:opacity .3s,transform .3s}
+.pill.away{opacity:0;transform:translate(-50%,24px);pointer-events:none}
+.sec-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:44px}
+.sec-cta span{font-size:15px;opacity:.75}
+.toplinks a{padding:10px 4px}
+.f-links a{padding:6px 0}
+.book-quote{margin:26px 0 0;padding:18px 20px;border-left:4px solid var(--y);background:rgba(251,246,233,.06);border-radius:0 14px 14px 0}
+.book-quote p{font-size:17px;font-weight:700;line-height:1.4}
+.book-quote small{display:block;margin-top:8px;font-size:13px;opacity:.65}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.m-back{padding:12px 6px}
+@media (max-width:700px){.sec-cta .btn{width:100%;text-align:center}.hero-ctas .btn{flex:1 1 100%;text-align:center}}
+</style>
+<script>
+/* hide the floating pill over the hero and the booking form, show it in between */
+document.addEventListener('DOMContentLoaded', function () {
+  var pill = document.querySelector('.pill'), hero = document.querySelector('.hero'), book = document.getElementById('book');
+  if (!pill || !hero) return;
+  function upd() {
+    var hb = hero.getBoundingClientRect().bottom, br = book ? book.getBoundingClientRect() : null;
+    var inBook = br && br.top < innerHeight * 0.85 && br.bottom > 0;
+    pill.classList.toggle('away', hb > innerHeight * 0.35 || inBook);
+  }
+  upd(); addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd);
+});
+</script>
 </head>
 <body>
 
@@ -94,7 +125,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <!-- HERO -->
 <section class="hero">
-  <h1 class="mega">
+  <h1 class="mega" aria-label="Remote talent from the Philippines, managed for you.">
     <span class="line">Remote talent</span>
     <span class="line indent">fr<span class="swap"><span class="base">o</span><span class="alt">o</span></span>m the</span>
     <span class="line right">Philippines,</span>
@@ -137,6 +168,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="step"><span>04</span><h4>Onboard</h4><p>First-week checklist, KPI alignment, tool orientation and a 30-day review.</p></div>
     <div class="step"><span>05</span><h4>Support &amp; grow</h4><p>Check-ins at week 1, day 14, 30, 60, 90 and quarterly — plus weekly training.</p></div>
   </div>
+  <div class="sec-cta"><a href="#book" class="btn btn-ink">Book a discovery call</a><span>Step 1 is free: a 30-minute call about the role.</span></div>
 </section>
 
 <!-- SERVICES / PACKAGES -->
@@ -259,6 +291,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="cmp-row" role="row"><span role="rowheader">Intervention &amp; replacement process</span><span>—</span><span>Varies</span><span class="amp">✓*</span></div>
   </div>
   <p class="cmp-note">*Replacement coverage applies to eligible placements under the agreed contract terms.</p>
+  <div class="sec-cta light-cta"><a href="#book" class="btn btn-yellow">Book a discovery call</a><span>Free 30-minute call. No commitment.</span></div>
   <div class="ind-row"><span>Industries we hire for:</span> SaaS &amp; tech · Digital agencies · E-commerce · Real estate · Professional services · Consulting · Financial services · Healthcare admin · Customer support</div>
 </section>
 
@@ -274,6 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <details><summary>Do you train the people you place?</summary><p>Yes. On Managed Talent, every placed professional joins our free weekly Talent Academy (AI tools, automation, communication, design and more), and training completed shows up in your monthly report.</p></details>
     <details><summary>Who manages the talent day to day?</summary><p>You direct the daily work. On managed plans, AMP handles check-ins, support, training and performance reviews alongside you.</p></details>
   </div>
+  <div class="sec-cta"><a href="#book" class="btn btn-ink">Book a discovery call</a><span>Still have a question? Ask it on the call, or email hello@ampstudioco.com.</span></div>
 </section>
 
 <!-- BOOK -->
@@ -355,6 +389,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <li style="border-color:rgba(251,246,233,.2)">We review your answers before the call</li>
       <li style="border-color:rgba(251,246,233,.2)">Pick a time in your own time zone</li>
     </ul>
+    <figure class="book-quote"><p>"So incredible, I am truly blown away by your work and work ethic."</p><small>AMP client · message shared on @amp.studioco</small></figure>
     <p class="book-alt">Prefer to skip the questions? <a href="#book" data-skip-quiz>Go straight to the calendar</a>.</p>
   </div>
 
