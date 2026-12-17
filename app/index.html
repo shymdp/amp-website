@@ -29,7 +29,8 @@
       <form id="inForm">
         <h2>Log in</h2>
         <p class="sub">Welcome back.</p>
-        <div class="field"><label for="inEmail">Email</label><input id="inEmail" name="email" type="email" required autocomplete="username" placeholder="you@company.com"></div>
+        <div class="oauth hidden" data-ctx="in"><button type="button" class="oa hidden" data-p="google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button><button type="button" class="oa hidden" data-p="azure"><svg viewBox="0 0 21 21" width="16" height="16" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M11 0h10v10H11z"/><path fill="#00A4EF" d="M0 11h10v10H0z"/><path fill="#FFB900" d="M11 11h10v10H11z"/></svg> Continue with Microsoft</button><div class="or"><span>or with email</span></div></div>
+                <div class="field"><label for="inEmail">Email</label><input id="inEmail" name="email" type="email" required autocomplete="username" placeholder="you@company.com"></div>
         <div class="field"><label for="inPass">Password</label><input id="inPass" name="password" type="password" required autocomplete="current-password" placeholder="Your password"></div>
         <button class="btn y" type="submit">Log in &rarr;</button>
         <p style="margin-top:14px"><button type="button" class="linkbtn" id="forgot">Forgot password?</button></p>
@@ -39,7 +40,8 @@
         <h2>Create account</h2>
         <p class="sub">Use the same email you used on our forms so we can link your history.</p>
         <div class="roles"><button type="button" data-role="client" class="on">Client<small>I'm hiring</small></button><button type="button" data-role="talent">Talent<small>I want work</small></button></div>
-        <div class="field"><label for="upName">Full name</label><input id="upName" name="full_name" required autocomplete="name"></div>
+        <div class="oauth hidden" data-ctx="up"><button type="button" class="oa hidden" data-p="google"><svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> Continue with Google</button><button type="button" class="oa hidden" data-p="azure"><svg viewBox="0 0 21 21" width="16" height="16" aria-hidden="true"><path fill="#F25022" d="M0 0h10v10H0z"/><path fill="#7FBA00" d="M11 0h10v10H11z"/><path fill="#00A4EF" d="M0 11h10v10H0z"/><path fill="#FFB900" d="M11 11h10v10H11z"/></svg> Continue with Microsoft</button><div class="or"><span>or with email</span></div></div>
+                <div class="field"><label for="upName">Full name</label><input id="upName" name="full_name" required autocomplete="name"></div>
         <div class="field" id="upCompanyWrap"><label for="upCompany">Company</label><input id="upCompany" name="company" autocomplete="organization"></div>
         <div class="field"><label for="upEmail">Email</label><input id="upEmail" name="email" type="email" required autocomplete="email"></div>
         <div class="field"><label for="upPass">Password</label><input id="upPass" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></div>
@@ -52,6 +54,12 @@
         <div class="field"><label for="newPass">New password</label><input id="newPass" name="password" type="password" required minlength="8" autocomplete="new-password"></div>
         <button class="btn y" type="submit">Save password &rarr;</button>
       </form>
+
+      <div id="roleStep" class="hidden">
+        <h2>One last step</h2>
+        <p class="sub">Tell us how you'll use AMP.</p>
+        <div class="roles"><button type="button" data-pick="client">Client<small>I'm hiring</small></button><button type="button" data-pick="talent">Talent<small>I want work</small></button></div>
+      </div>
 
       <div class="l-links">
         <span>New client? <a href="../#book">Get matched with AMP</a></span>
@@ -166,14 +174,40 @@
   }
   window.addEventListener('hashchange', route);
 
+  A.oauthInit('/app/', function (ctx) { try { localStorage.setItem('ampOauthRole', ctx === 'up' ? upRole : ''); } catch (e) {} });
+
+  function enter() {
+    $('login').style.display = 'none'; $('shell').classList.add('on');
+    buildNav(); route();
+  }
+  function setRole(r) {
+    sb.rpc('set_my_role', { r: r }).then(function () {
+      try { localStorage.setItem('ampRolePicked_' + me.id, '1'); } catch (e) {}
+      return sb.from('profiles').select('*').eq('id', me.id).single();
+    }).then(function (x) { if (x && x.data) profile = x.data; enter(); });
+  }
+  function askRole() {
+    $('login').style.display = ''; $('shell').classList.remove('on');
+    ['inForm', 'upForm', 'resetForm'].forEach(function (f) { $(f).classList.add('hidden'); });
+    document.querySelector('.tabs2').classList.add('hidden'); hideMsg();
+    $('roleStep').classList.remove('hidden');
+    $('roleStep').querySelectorAll('[data-pick]').forEach(function (b) { b.onclick = function () { setRole(b.dataset.pick); }; });
+  }
   function boot(user) {
     me = user;
     sb.from('profiles').select('*').eq('id', user.id).single().then(function (r) {
       if (r.error || !r.data) { msg('We could not load your profile. Please try again.', true); return; }
       profile = r.data;
       if (profile.role === 'admin') { location.href = '../admin/'; return; }
-      $('login').style.display = 'none'; $('shell').classList.add('on');
-      buildNav(); route();
+      var pend = null, picked = false;
+      try { pend = localStorage.getItem('ampOauthRole'); localStorage.removeItem('ampOauthRole'); picked = !!localStorage.getItem('ampRolePicked_' + user.id); } catch (e) {}
+      var social = user.app_metadata && user.app_metadata.provider && user.app_metadata.provider !== 'email';
+      var fresh = Date.now() - new Date(profile.created_at).getTime() < 25 * 60000;
+      if (social && fresh && !picked) {
+        if (pend === 'client' || pend === 'talent') return setRole(pend);
+        return askRole();
+      }
+      enter();
     });
   }
   sb.auth.getSession().then(function (r) {
