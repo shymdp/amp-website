@@ -42,4 +42,23 @@
     return '<div class="stepper">' + steps.map(function (s, i) { return '<div class="' + (i < idx ? 'done' : i === idx ? 'cur' : '') + '">' + A.esc(s) + '</div>'; }).join('') + '</div>';
   };
   A.loading = function (el) { el.innerHTML = '<p class="empty">Loading…</p>'; };
+  // Google / Microsoft sign-in buttons: shown only for providers switched on in Supabase
+  A.oauthInit = function (redirect, before) {
+    fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KEY } }).then(function (r) { return r.json(); }).then(function (s) {
+      var ex = (s && s.external) || {};
+      document.querySelectorAll('.oauth').forEach(function (box) {
+        var any = false;
+        box.querySelectorAll('.oa').forEach(function (b) { if (ex[b.dataset.p]) { b.classList.remove('hidden'); any = true; } });
+        if (any) box.classList.remove('hidden');
+      });
+    }).catch(function () {});
+    document.querySelectorAll('.oa').forEach(function (b) {
+      b.onclick = function () {
+        if (before) before(b.closest('.oauth').dataset.ctx);
+        var o = { redirectTo: location.origin + redirect };
+        if (b.dataset.p === 'azure') o.scopes = 'email openid profile';
+        A.sb.auth.signInWithOAuth({ provider: b.dataset.p, options: o }).then(function (r) { if (r.error) A.toast(r.error.message); });
+      };
+    });
+  };
 })();
