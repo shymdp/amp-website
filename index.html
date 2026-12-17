@@ -24,7 +24,7 @@
     <a href="#process">How it works</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a href="#contact" class="btn btn-ink small">Book a call</a>
+  <a href="#book" class="btn btn-ink small">Book a call</a>
 </header>
 
 <main id="top">
@@ -121,7 +121,7 @@
 <!-- CTA -->
 <section class="cta-band dark">
   <p class="cta-txt">Know the role you need? Get a free hiring consult — no commitment.</p>
-  <a href="#contact" class="btn btn-yellow">Book a free consult</a>
+  <a href="#book" class="btn btn-yellow">Book a free consult</a>
 </section>
 
 <!-- EMPLOYERS -->
@@ -130,7 +130,7 @@
     <p class="eyebrow">For employers</p>
     <h2 class="big">Hiring is the start.<br><span class="y">Results</span> are the job.</h2>
     <p class="lead">You shouldn't have to chase your agency when something goes wrong. With AMP, one person owns your engagement and checks in before you have to.</p>
-    <a href="#contact" class="btn btn-yellow">Book a consultation</a>
+    <a href="#book" class="btn btn-yellow">Book a consultation</a>
   </div>
   <div class="report">
     <div class="report-head"><span>Monthly talent report</span><span class="dot"></span></div>
@@ -161,7 +161,7 @@
         <li>Onboarding assistance</li>
         <li>Replacement coverage*</li>
       </ul>
-      <a href="#contact" class="btn btn-ghost-light">Ask about Placement</a>
+      <a href="#book" class="btn btn-ghost-light">Ask about Placement</a>
     </article>
 
     <article class="pkg featured" data-swing>
@@ -177,7 +177,7 @@
         <li>Dedicated Talent Success Manager</li>
         <li>Issue resolution &amp; replacement coordination</li>
       </ul>
-      <a href="#contact" class="btn btn-ink">Ask about Managed</a>
+      <a href="#book" class="btn btn-ink">Ask about Managed</a>
     </article>
 
     <article class="pkg" data-swing>
@@ -191,7 +191,7 @@
         <li>Workforce optimisation recommendations</li>
         <li>Team development recommendations</li>
       </ul>
-      <a href="#contact" class="btn btn-ghost-light">Ask about Partner</a>
+      <a href="#book" class="btn btn-ghost-light">Ask about Partner</a>
     </article>
   </div>
   <p class="fine">*Replacement coverage applies to eligible placements under the agreed contract terms. Pricing is tailored to each engagement — book a call for a quote.</p>
@@ -280,6 +280,26 @@
   </div>
 </section>
 
+<!-- BOOK -->
+<section class="book dark" id="book">
+  <style>
+    .book{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+    .book .lead{opacity:.85}
+    .book-embed{background:var(--cream);border-radius:28px;overflow:hidden;min-height:640px;border:3px solid var(--y)}
+    .book-embed iframe{width:100%!important;min-height:640px}
+    .book-alt{margin-top:22px;font-size:15px;opacity:.75}
+    .book-alt a{color:var(--y);text-decoration:underline}
+    @media (max-width:1000px){.book{grid-template-columns:1fr}}
+  </style>
+  <div>
+    <p class="eyebrow">Book a free consult</p>
+    <h2 class="mega-2">Pick a<br><span class="y">time</span>.</h2>
+    <p class="lead">30 minutes, no commitment. Tell us the role you need and we'll walk you through how AMP would find, onboard and support them.</p>
+    <p class="book-alt">Calendar not loading? <a href="https://meetings-na2.hubspot.com/amp-studio-co" target="_blank" rel="noopener">Open the booking page</a>.</p>
+  </div>
+  <div class="book-embed meetings-iframe-container" data-src="https://meetings-na2.hubspot.com/amp-studio-co?embed=true" data-lenis-prevent></div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact yellow-bg" id="contact">
   <div>
@@ -319,18 +339,20 @@
 <!-- Floating pill nav (crency style) -->
 <div class="pill">
   <button class="pill-side" id="menuBtn"><i></i>Open: <b>Menu</b></button>
-  <a href="#contact" class="pill-cta">Book a call</a>
+  <a href="#book" class="pill-cta">Book a call</a>
   <a href="#services" class="pill-side"><i></i>View: <b>Services</b></a>
 </div>
 <div class="overlay" id="overlay">
   <button class="close" id="closeBtn" aria-label="Close menu">×</button>
   <nav>
-    <a href="#about">About</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#talent">Talent</a><a href="#academy">Academy</a><a href="#process">How it works</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <a href="#about">About</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#talent">Talent</a><a href="#academy">Academy</a><a href="#process">How it works</a><a href="#why">Why AMP</a><a href="#faq">FAQ</a><a href="#book">Book a call</a><a href="#contact">Contact</a>
   </nav>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
 <script src="script.js"></script>
 <script src="motion.js"></script>
+<script src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+<script id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/248414960.js"></script>
 </body>
 </html>
