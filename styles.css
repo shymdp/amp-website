@@ -1,5 +1,5 @@
 :root{
-  --y:#F6C93B; --y2:#FFE27A; --ink:#111111; --ink2:#1c1c1c; --cream:#FBF6E9;
+  --y:#F6C93B; --y2:#FFE27A; --ink:#14213D; --ink2:#1A2B4C; --mist:#E3EAF5; --cream:#FBF6E9;
   --red:#E8432E; --blue:#3A5BFF; --muted:#6b6b6b;
   --display:'Anton',Impact,sans-serif; --body:'Space Grotesk',system-ui,sans-serif; --script:'Kaushan Script',cursive;
 }
@@ -11,7 +11,7 @@ a{color:inherit;text-decoration:none}
 section{position:relative;padding:120px 5vw}
 .light{background:var(--cream);color:var(--ink)}
 .dark{background:var(--ink);color:var(--cream)}
-.yellow-bg{background:var(--y);color:var(--ink)}
+.yellow-bg{background:var(--mist);color:var(--ink)}
 .ink{color:var(--ink)!important}
 
 /* logo */
@@ -22,7 +22,7 @@ section{position:relative;padding:120px 5vw}
 
 /* topbar */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw;mix-blend-mode:normal}
-.toplinks{display:flex;gap:28px;background:rgba(17,17,17,.6);backdrop-filter:blur(10px);padding:12px 26px;border-radius:99px;border:1px solid rgba(255,255,255,.08)}
+.toplinks{display:flex;gap:28px;background:rgba(20,33,61,.6);backdrop-filter:blur(10px);padding:12px 26px;border-radius:99px;border:1px solid rgba(255,255,255,.08)}
 .toplinks a{font-size:14px;font-weight:500;opacity:.85}.toplinks a:hover{opacity:1;color:var(--y)}
 
 /* buttons */
@@ -186,12 +186,12 @@ section{position:relative;padding:120px 5vw}
 .pill-side b{color:#fff}
 .pill-side i{width:9px;height:9px;border-radius:50%;background:var(--y)}
 .pill-cta{background:var(--y);color:var(--ink);font-weight:700;padding:14px 28px;border-radius:99px;white-space:nowrap}
-.overlay{position:fixed;inset:0;background:var(--y);z-index:60;display:flex;align-items:center;padding:0 6vw;clip-path:circle(0% at 50% 100%);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
+.overlay{position:fixed;inset:0;background:var(--ink);z-index:60;display:flex;align-items:center;padding:0 6vw;clip-path:circle(0% at 50% 100%);transition:clip-path .6s cubic-bezier(.7,0,.2,1)}
 .overlay.open{clip-path:circle(150% at 50% 100%)}
 .overlay nav{display:flex;flex-direction:column}
-.overlay nav a{font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,8vw,110px);line-height:1;color:var(--ink)}
-.overlay nav a:hover{-webkit-text-stroke:2px var(--ink);color:transparent}
-.close{position:absolute;top:24px;right:5vw;font-size:56px;background:none;border:0;cursor:pointer;color:var(--ink)}
+.overlay nav a{font-family:var(--display);text-transform:uppercase;font-size:clamp(44px,8vw,110px);line-height:1;color:var(--cream)}
+.overlay nav a:hover{-webkit-text-stroke:2px var(--y);color:transparent}
+.close{position:absolute;top:24px;right:5vw;font-size:56px;background:none;border:0;cursor:pointer;color:var(--y)}
 
 /* reveal */
 .reveal{opacity:0;translate:0 40px;transition:opacity .8s,translate .8s}

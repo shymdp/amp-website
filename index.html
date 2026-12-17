@@ -23,7 +23,7 @@
     <a href="#process">How it works</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <span style="display:flex;gap:10px;align-items:center"><a href="app/" class="btn small" style="background:rgba(17,17,17,.78);color:var(--cream);border-color:rgba(251,246,233,.35);backdrop-filter:blur(8px)">Log in</a><a href="#book" class="btn btn-ink small">Book a call</a></span>
+  <span style="display:flex;gap:10px;align-items:center"><a href="app/" class="btn small" style="background:rgba(20,33,61,.78);color:var(--cream);border-color:rgba(251,246,233,.35);backdrop-filter:blur(8px)">Log in</a><a href="#book" class="btn btn-ink small">Book a call</a></span>
 </header>
 
 <main id="top">
@@ -306,7 +306,7 @@
     .book-alt a{color:var(--y);text-decoration:underline}
     .match{background:var(--cream);color:var(--ink);border-radius:28px;border:3px solid var(--y);padding:34px;min-height:560px;position:relative;overflow:hidden}
     .m-top{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-    .m-ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--ink) calc(var(--p,0)*1%),rgba(17,17,17,.12) 0);display:grid;place-items:center;flex:none;transition:--p .4s}
+    .m-ring{width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--ink) calc(var(--p,0)*1%),rgba(20,33,61,.12) 0);display:grid;place-items:center;flex:none;transition:--p .4s}
     .m-ring span{width:36px;height:36px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-size:11px;font-weight:700}
     .m-top b{display:block;font-size:15px}.m-top small{opacity:.6;font-size:13px}
     .m-step{display:none;animation:fadeup .45s ease}
@@ -329,10 +329,40 @@
     .m-back[hidden]{display:inline-block;visibility:hidden}
     .m-err{color:var(--red);font-weight:700;font-size:14px;min-height:20px;margin-top:12px}
     .m-done h3{font-family:var(--display);text-transform:uppercase;font-weight:400;font-size:clamp(28px,2.6vw,40px);line-height:1;margin-bottom:6px}
-    .m-cal{margin-top:16px;border-radius:18px;overflow:hidden;min-height:640px;background:#fff}
-    .m-cal iframe{width:100%;height:680px;border:0;display:block}
-    .m-summary{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-    .m-summary span{background:var(--ink);color:var(--y);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700}
+    .m-summary{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+    .m-summary span{background:var(--ink);color:var(--cream);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700}
+    .cal{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}
+    .cal-month{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:18px}
+    .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .cal-head b{font-size:17px}
+    .cal-head button{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:16px;cursor:pointer;color:var(--ink)}
+    .cal-head button:disabled{opacity:.25;cursor:default}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+    .cal-grid .dow{font-size:11px;font-weight:700;opacity:.5;padding:4px 0;text-transform:uppercase;letter-spacing:.05em}
+    .cal-grid button{aspect-ratio:1;border:0;border-radius:50%;background:none;font:700 15px var(--body);color:var(--ink);opacity:.25;cursor:default}
+    .cal-grid button.av{opacity:1;cursor:pointer;background:var(--mist,#E3EAF5)}
+    .cal-grid button.av:hover{background:var(--y)}
+    .cal-grid button.sel{background:var(--ink)!important;color:var(--cream)}
+    .cal-slots h4{font-size:15px;margin-bottom:4px}
+    .cal-tz{font-size:12px;opacity:.6;margin-bottom:12px}
+    .cal-list{display:grid;gap:8px;max-height:330px;overflow:auto;padding-right:4px}
+    .cal-list button{border:2px solid var(--ink);background:#fff;border-radius:14px;padding:12px;font:700 15px var(--body);color:var(--ink);cursor:pointer;transition:all .2s}
+    .cal-list button:hover{background:var(--mist,#E3EAF5)}
+    .cal-list button.sel{background:var(--ink);color:var(--cream)}
+    .cal-empty{opacity:.6;font-size:14px;padding:10px 0}
+    .cal-confirm{margin-top:18px;border-top:2px dashed rgba(20,33,61,.2);padding-top:18px;display:none}
+    .cal-confirm.on{display:block}
+    .cal-confirm p{font-size:15px;margin-bottom:12px}
+    .cal-confirm .m-fields{margin-bottom:12px}
+    #calFields[hidden]{display:none}
+    .booked{text-align:left}
+    .booked .when{font-family:var(--display);text-transform:uppercase;font-size:clamp(26px,2.4vw,36px);line-height:1.05;margin:10px 0 6px}
+    .booked .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .booked .acts a{border:2px solid var(--ink);border-radius:99px;padding:11px 18px;font-weight:700;font-size:14px;color:var(--ink);background:#fff}
+    .booked .acts a.pri{background:var(--ink);color:var(--cream)}
+    .booked ul{margin-top:18px;display:grid;gap:8px;font-size:15px}
+    .booked li{display:flex;gap:10px}.booked li::before{content:"✓";font-weight:700}
+    @media (max-width:760px){.cal{grid-template-columns:1fr}.cal-list{grid-template-columns:repeat(2,1fr);max-height:none}}
     @media (max-width:1000px){.book{grid-template-columns:1fr}}
     .m-nav .btn{white-space:nowrap}
     @media (max-width:600px){.match{padding:24px}.m-fields{grid-template-columns:1fr}.m-nav .btn{padding:14px 20px;font-size:15px}}
@@ -344,9 +374,9 @@
     <ul class="ticks" style="color:var(--cream)">
       <li style="border-color:rgba(251,246,233,.2)">Takes under a minute</li>
       <li style="border-color:rgba(251,246,233,.2)">We review your answers before the call</li>
-      <li style="border-color:rgba(251,246,233,.2)">Book a time right after</li>
+      <li style="border-color:rgba(251,246,233,.2)">Pick a time in your own time zone</li>
     </ul>
-    <p class="book-alt">Prefer to skip the questions? <a href="https://meetings-na2.hubspot.com/amp-studio-co" target="_blank" rel="noopener">Go straight to the calendar</a>.</p>
+    <p class="book-alt">Prefer to skip the questions? <a href="#book" data-skip-quiz>Go straight to the calendar</a>.</p>
   </div>
 
   <div class="match" id="match" data-lenis-prevent>
@@ -428,27 +458,66 @@
     </form>
 
     <div class="m-done" id="mDone" hidden>
-      <h3>Nice. Now pick a time.</h3>
-      <p>Your answers are saved, so we'll come prepared.</p>
-      <div class="m-summary" id="mSummary"></div>
-      <div class="m-cal" id="mCal"></div>
+      <div id="calWrap">
+        <h3 id="calTitle">Nice. Now pick a time.</h3>
+        <p id="calSub">Free 30-minute consult. Your answers are saved, so we'll come prepared.</p>
+        <div class="m-summary" id="mSummary"></div>
+        <div class="cal">
+          <div class="cal-month">
+            <div class="cal-head"><button type="button" id="calPrev" aria-label="Previous month">&larr;</button><b id="calMonth"></b><button type="button" id="calNext" aria-label="Next month">&rarr;</button></div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="cal-slots">
+            <h4 id="calDay">Pick a date</h4>
+            <p class="cal-tz" id="calTz"></p>
+            <div class="cal-list" id="calList"><p class="cal-empty" id="calLoading">Loading available times…</p></div>
+          </div>
+        </div>
+        <form class="cal-confirm" id="calConfirm" novalidate>
+          <p id="calPicked"></p>
+          <div class="m-fields" id="calFields">
+            <input name="firstname" placeholder="First name" autocomplete="given-name" required>
+            <input name="lastname" placeholder="Last name" autocomplete="family-name" required>
+            <input name="email" type="email" class="full" placeholder="Work email" autocomplete="email" required>
+            <input name="company" placeholder="Company" autocomplete="organization">
+            <input name="country" placeholder="Country" autocomplete="country-name">
+          </div>
+          <p class="m-err" id="calErr" role="alert"></p>
+          <button type="submit" class="btn btn-ink" id="calBook">Confirm booking &rarr;</button>
+        </form>
+      </div>
+      <div class="booked" id="booked" hidden>
+        <h3>You're booked.</h3>
+        <p class="when" id="bkWhen"></p>
+        <p id="bkSub" style="opacity:.75"></p>
+        <div class="acts" id="bkActs"></div>
+        <ul>
+          <li>We review your answers before the call</li>
+          <li>You'll meet a real AMP recruiter, not a sales script</li>
+          <li>Need to change the time? Email hello@ampstudioco.com</li>
+        </ul>
+      </div>
     </div>
   </div>
 
   <script>
   (function () {
+    var SB = 'https://vczoxngeerowvibwjtym.supabase.co/rest/v1/rpc/', KEY = 'sb_publishable_ISP_55HGyvBLzA_Z-C_irg_6G8FHW_Y';
+    function rpc(name, body) {
+      return fetch(SB + name, { method: 'POST', headers: { 'apikey': KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.message || 'Request failed'); return j; }); });
+    }
     var form = document.getElementById('matchForm'), steps = form.querySelectorAll('.m-step');
     var back = document.getElementById('mBack'), next = document.getElementById('mNext'), err = document.getElementById('mErr');
     var ring = document.getElementById('mRing'), pct = document.getElementById('mPct');
-    var cur = 1, total = steps.length;
+    var cur = 1, total = steps.length, answers = {};
+    function setP(p) { ring.style.background = 'conic-gradient(var(--ink) ' + p + '%, rgba(20,33,61,.12) 0)'; pct.textContent = p + '%'; }
     function show(n) {
       cur = n;
       steps.forEach(function (s) { s.classList.toggle('on', +s.dataset.step === n); });
       back.hidden = n === 1;
       next.innerHTML = n === total ? 'See available times &rarr;' : 'Continue &rarr;';
-      var p = Math.round((n - 1) / total * 100);
-      ring.style.background = 'conic-gradient(var(--ink) ' + p + '%, rgba(17,17,17,.12) 0)';
-      pct.textContent = p + '%';
+      setP(Math.round((n - 1) / total * 100));
       err.textContent = '';
     }
     function valid(n) {
@@ -468,20 +537,142 @@
       e.preventDefault();
       if (!valid(cur)) return;
       if (cur < total) { show(cur + 1); return; }
-      var d = new FormData(form);
-      var q = 'embed=true&firstname=' + encodeURIComponent(d.get('firstname')) + '&lastname=' + encodeURIComponent(d.get('lastname')) + '&email=' + encodeURIComponent(d.get('email'));
-      var ifr = document.createElement('iframe');
-      ifr.src = 'https://meetings-na2.hubspot.com/amp-studio-co?' + q;
-      ifr.title = 'Book a free consult with AMP';
-      document.getElementById('mCal').appendChild(ifr);
+      new FormData(form).forEach(function (v, k) { answers[k] = String(v).trim(); });
       var sum = document.getElementById('mSummary');
       ['role_needed', 'hires_needed', 'work_hours', 'start_timing', 'package_interest'].forEach(function (k) {
-        var sp = document.createElement('span'); sp.textContent = d.get(k); sum.appendChild(sp);
+        if (!answers[k]) return; var sp = document.createElement('span'); sp.textContent = answers[k]; sum.appendChild(sp);
       });
-      ring.style.background = 'conic-gradient(var(--ink) 100%, rgba(17,17,17,.12) 0)'; pct.textContent = '100%';
-      form.hidden = true; document.getElementById('mDone').hidden = false;
+      var cf = document.getElementById('calConfirm');
+      ['firstname', 'lastname', 'email', 'company', 'country'].forEach(function (k) { if (cf.elements[k]) cf.elements[k].value = answers[k] || ''; });
+      document.getElementById('calFields').hidden = true;
+      openCal();
+    });
+    document.querySelectorAll('[data-skip-quiz]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.getElementById('calTitle').textContent = 'Pick a time.';
+        document.getElementById('calSub').textContent = 'Free 30-minute consult with an AMP recruiter. No commitment.';
+        document.getElementById('calFields').hidden = false;
+        openCal();
+        document.getElementById('match').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
     document.querySelectorAll('a[href="#book"]').forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { var f = form.querySelector('.m-step.on input'); if (f) f.focus({ preventScroll: true }); }, 900); }); });
+
+    // ---------- calendar ----------
+    var myTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    var slots = {}, days = [], view = null, selDay = null, selSlot = null, opened = false;
+    var $ = function (id) { return document.getElementById(id); };
+    function ymd(d, tz) { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); }
+    function offsetMs(ms, tz) {
+      var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(ms)).forEach(function (x) { p[x.type] = x.value; });
+      return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute, +p.second) - ms;
+    }
+    function zoned(y, m, d, mins, tz) { var g = Date.UTC(y, m, d, 0, mins); var o = offsetMs(g, tz); var t = g - o; var o2 = offsetMs(t, tz); return o2 === o ? t : g - o2; }
+    function hm(s) { var a = s.split(':'); return +a[0] * 60 + +a[1]; }
+    function timeLabel(ms) { return new Date(ms).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }); }
+    function dayLabel(ms) { return new Date(ms).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }); }
+    function tzName() { try { return new Intl.DateTimeFormat(undefined, { timeZoneName: 'long' }).formatToParts(new Date()).filter(function (x) { return x.type === 'timeZoneName'; })[0].value; } catch (e) { return myTz; } }
+
+    function openCal() {
+      form.hidden = true; $('mDone').hidden = false; setP(100);
+      $('calTz').textContent = 'Times shown in your time zone: ' + tzName();
+      if (opened) return; opened = true; load();
+    }
+    function load() {
+      $('calList').innerHTML = '<p class="cal-empty">Loading available times…</p>';
+      rpc('booking_availability').then(build).catch(function () {
+        $('calList').innerHTML = '<p class="cal-empty">We could not load the calendar. Please email <a href="mailto:hello@ampstudioco.com"><b>hello@ampstudioco.com</b></a> and we will set up a time.</p>';
+      });
+    }
+    function build(cfg) {
+      slots = {};
+      var tz = cfg.timezone, step = cfg.slot_minutes, a = hm(cfg.start_time), b = hm(cfg.end_time);
+      var taken = (cfg.taken || []).map(function (t) { return new Date(t).getTime(); });
+      var blocked = cfg.blocked || [], now = Date.now(), minT = now + cfg.min_notice_hours * 3600000, maxT = now + cfg.max_days_ahead * 86400000;
+      var base = ymd(new Date(), tz).split('-');
+      for (var i = 0; i <= cfg.max_days_ahead; i++) {
+        var dd = new Date(Date.UTC(+base[0], +base[1] - 1, +base[2] + i));
+        var y = dd.getUTCFullYear(), m = dd.getUTCMonth(), d = dd.getUTCDate(), iso = dd.getUTCDay() || 7;
+        var key = dd.toISOString().slice(0, 10);
+        if (cfg.days.indexOf(iso) < 0 || blocked.indexOf(key) > -1) continue;
+        for (var t = a; t + step <= b; t += step) {
+          var ms = zoned(y, m, d, t, tz);
+          if (ms < minT || ms > maxT || taken.indexOf(ms) > -1) continue;
+          var k = ymd(new Date(ms), myTz); (slots[k] = slots[k] || []).push(ms);
+        }
+      }
+      days = Object.keys(slots).sort();
+      Object.keys(slots).forEach(function (k) { slots[k].sort(); });
+      var first = days[0] ? days[0].split('-') : ymd(new Date(), myTz).split('-');
+      view = { y: +first[0], m: +first[1] - 1 };
+      drawMonth();
+      if (days[0]) pickDay(days[0]); else $('calList').innerHTML = '<p class="cal-empty">No open times right now. Email <a href="mailto:hello@ampstudioco.com"><b>hello@ampstudioco.com</b></a> and we will make time for you.</p>';
+    }
+    function drawMonth() {
+      var g = $('calGrid'), html = '';
+      ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].forEach(function (x) { html += '<span class="dow">' + x + '</span>'; });
+      var first = new Date(Date.UTC(view.y, view.m, 1)), lead = (first.getUTCDay() + 6) % 7, n = new Date(Date.UTC(view.y, view.m + 1, 0)).getUTCDate();
+      for (var i = 0; i < lead; i++) html += '<span></span>';
+      for (var d = 1; d <= n; d++) {
+        var k = view.y + '-' + String(view.m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        var av = !!slots[k];
+        html += '<button type="button" data-k="' + k + '" class="' + (av ? 'av' : '') + (k === selDay ? ' sel' : '') + '"' + (av ? '' : ' disabled') + ' aria-label="' + k + (av ? ', available' : '') + '">' + d + '</button>';
+      }
+      g.innerHTML = html;
+      $('calMonth').textContent = first.toLocaleDateString(undefined, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      var ym = view.y * 12 + view.m, firstYm = days[0] ? +days[0].slice(0, 4) * 12 + +days[0].slice(5, 7) - 1 : ym, lastYm = days.length ? +days[days.length - 1].slice(0, 4) * 12 + +days[days.length - 1].slice(5, 7) - 1 : ym;
+      $('calPrev').disabled = ym <= firstYm; $('calNext').disabled = ym >= lastYm;
+      g.querySelectorAll('button.av').forEach(function (b) { b.onclick = function () { pickDay(b.dataset.k); }; });
+    }
+    $('calPrev').onclick = function () { view.m--; if (view.m < 0) { view.m = 11; view.y--; } drawMonth(); };
+    $('calNext').onclick = function () { view.m++; if (view.m > 11) { view.m = 0; view.y++; } drawMonth(); };
+    function pickDay(k) {
+      selDay = k; selSlot = null; $('calConfirm').classList.remove('on');
+      var p = k.split('-'); view = { y: +p[0], m: +p[1] - 1 }; drawMonth();
+      $('calDay').textContent = dayLabel(slots[k][0]);
+      $('calList').innerHTML = slots[k].map(function (ms) { return '<button type="button" data-ms="' + ms + '">' + timeLabel(ms) + '</button>'; }).join('');
+      $('calList').querySelectorAll('button').forEach(function (b) {
+        b.onclick = function () {
+          $('calList').querySelectorAll('button').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel');
+          selSlot = +b.dataset.ms;
+          $('calPicked').innerHTML = '<b>' + dayLabel(selSlot) + ' · ' + timeLabel(selSlot) + '</b> (30 min, video call)';
+          $('calErr').textContent = ''; $('calConfirm').classList.add('on');
+          $('calConfirm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+      });
+    }
+    $('calConfirm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, ce = $('calErr');
+      var bad = Array.prototype.filter.call(f.querySelectorAll('input[required]'), function (i) { return !i.value.trim() || !i.checkValidity(); });
+      if (bad.length) { $('calFields').hidden = false; ce.textContent = 'Please add your name and a valid email.'; bad[0].focus(); return; }
+      if (!selSlot) { ce.textContent = 'Please pick a time.'; return; }
+      var p = {}; Object.keys(answers).forEach(function (k) { p[k] = answers[k]; });
+      ['firstname', 'lastname', 'email', 'company', 'country'].forEach(function (k) { p[k] = f.elements[k].value.trim(); });
+      p.start_at = new Date(selSlot).toISOString(); p.visitor_tz = myTz;
+      var btn = $('calBook'); btn.disabled = true; btn.textContent = 'Booking…';
+      rpc('book_consult', { p: p }).then(function (r) {
+        btn.disabled = false; btn.innerHTML = 'Confirm booking &rarr;';
+        if (r.error) { ce.textContent = r.error; opened = false; selSlot = null; setTimeout(function () { opened = true; load(); }, 900); return; }
+        done(r, p);
+      }).catch(function () { btn.disabled = false; btn.innerHTML = 'Confirm booking &rarr;'; ce.textContent = 'Something went wrong. Please try again or email hello@ampstudioco.com.'; });
+    });
+    function stamp(ms) { return new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+    function done(r, p) {
+      var s = new Date(r.start_at).getTime(), e = new Date(r.end_at).getTime();
+      var title = 'AMP hiring consult', link = r.meeting_link || '';
+      var details = 'Free hiring consult with AMP studio co.' + (link ? ' Join: ' + link : ' AMP will send the video link before the call.') + ' Questions: hello@ampstudioco.com';
+      var g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + stamp(s) + '/' + stamp(e) + '&details=' + encodeURIComponent(details) + (link ? '&location=' + encodeURIComponent(link) : '');
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AMP studio co//Booking//EN', 'BEGIN:VEVENT', 'UID:' + r.id + '@ampstudioco.com', 'DTSTAMP:' + stamp(Date.now()), 'DTSTART:' + stamp(s), 'DTEND:' + stamp(e), 'SUMMARY:' + title, 'DESCRIPTION:' + details.replace(/,/g, '\\,'), link ? 'LOCATION:' + link : '', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).join('\r\n');
+      var icsUrl = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      $('bkWhen').textContent = dayLabel(s) + ' · ' + timeLabel(s);
+      $('bkSub').textContent = '30 minutes · ' + tzName() + ' · booked for ' + p.email;
+      $('bkActs').innerHTML = (link ? '<a class="pri" href="' + link.replace(/"/g, '') + '" target="_blank" rel="noopener">Video call link</a>' : '') +
+        '<a href="' + g + '" target="_blank" rel="noopener">Add to Google Calendar</a><a href="' + icsUrl + '" download="amp-consult.ics">Outlook / Apple (.ics)</a>';
+      $('calWrap').hidden = true; $('booked').hidden = false;
+      try { if (window._hsq) window._hsq.push(['identify', { email: p.email, firstname: p.firstname, lastname: p.lastname, company: p.company }], ['trackPageView']); } catch (x) {}
+    }
   })();
   </script>
 </section>
